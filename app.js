@@ -1,7 +1,8 @@
 /**
  * PsicoVagas BR — Lógica do frontend (JavaScript puro)
- * Carrega data/vagas.json, aplica filtros combináveis (UF, Cidade dinâmica,
- * Tipo, Palavra-chave, Novas 48h, Salvas), persiste tema e favoritos.
+ * Mantém leitura de data/vagas.json, filtros combináveis (UF, Cidade dinâmica,
+ * Tipo, Palavra-chave, Novas 48h, Salvas), tema claro/escuro e favoritos,
+ * renderizados na estética editorial de mural de editais.
  */
 
 (function () {
@@ -43,18 +44,18 @@
     ["TO", "Tocantins"],
   ];
 
-  const TYPE_STYLES = {
-    Concurso:
-      "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/70",
-    "Processo Seletivo":
-      "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/70",
-    "CLT/PJ":
-      "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70",
-    "Residência/Estágio":
-      "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800/70",
-  };
+  // Padrões explícitos para sinalizar carimbo "ENCERRADA" caso não haja flag booleana no JSON
+  const CLOSED_TITLE_PATTERNS = [
+    /\binscricoes\s+encerradas\b/,
+    /\bprazo\s+encerrado\b/,
+    /\bedital\s+encerrado\b/,
+    /\bconcurso\s+encerrado\b/,
+    /\bselecao\s+encerrada\b/,
+    /\bdivulga\s+resultado\b/,
+    /\bresultado\s+final\b/,
+    /\bhomologacao\b/,
+  ];
 
-  // Estado da aplicação
   const state = {
     allJobs: [],
     filteredJobs: [],
@@ -70,13 +71,13 @@
     savedIds: loadSavedIds(),
   };
 
-  // Referências DOM
   const dom = {
     themeToggle: document.getElementById("theme-toggle"),
     btnToggleSaved: document.getElementById("btn-toggle-saved"),
     savedCountBadge: document.getElementById("saved-count-badge"),
     statTotalFiltered: document.getElementById("stat-total-filtered"),
     statTotalAll: document.getElementById("stat-total-all"),
+    statTotalLabel: document.getElementById("stat-total-label"),
     statNew48h: document.getElementById("stat-new-48h"),
     statNewBtn: document.getElementById("stat-new-btn"),
     statLastUpdated: document.getElementById("stat-last-updated"),
@@ -144,7 +145,16 @@
     return Number.isNaN(d.getTime()) ? null : d;
   }
 
+  function isJobClosed(job) {
+    if (job.encerrada === true || job.encerrado === true) return true;
+    const statusNorm = normalizeText(job.status);
+    if (statusNorm === "encerrada" || statusNorm === "encerrado") return true;
+    const titleNorm = normalizeText(job.titulo);
+    return CLOSED_TITLE_PATTERNS.some((re) => re.test(titleNorm));
+  }
+
   function isJobNew(job, nowMs) {
+    if (job._isClosed) return false;
     const pubDate = parseDateSafe(job.data_publicacao);
     const seenDate = parseDateSafe(job.primeira_vez_vista);
     const pubIsNew =
@@ -156,7 +166,7 @@
 
   function formatDateTimePtBR(iso) {
     const date = parseDateSafe(iso);
-    if (!date) return "Não disponível";
+    if (!date) return "INDISPONÍVEL";
     const datePart = new Intl.DateTimeFormat("pt-BR", {
       day: "2-digit",
       month: "2-digit",
@@ -166,56 +176,67 @@
       hour: "2-digit",
       minute: "2-digit",
     }).format(date);
-    return `${datePart} às ${timePart}`;
+    return `${datePart} · ${timePart}`;
   }
 
   function formatDateShort(iso) {
     const date = parseDateSafe(iso);
-    if (!date) return "Data não informada";
+    if (!date) return "S/ DATA";
     return new Intl.DateTimeFormat("pt-BR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
-    }).format(date);
+    })
+      .format(date)
+      .replace(/\./g, "")
+      .toUpperCase();
   }
 
   function formatRelativeTime(iso) {
     const date = parseDateSafe(iso);
     if (!date) return "";
     const diffMs = Date.now() - date.getTime();
-    if (diffMs < 0) return "Agora";
+    if (diffMs < 0) return "AGORA";
     const minutes = Math.floor(diffMs / 60000);
-    if (minutes < 60) return minutes <= 1 ? "agora há pouco" : `há ${minutes} min`;
+    if (minutes < 60) return minutes <= 1 ? "AGORA" : `HÁ ${minutes} MIN`;
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return hours === 1 ? "há 1 hora" : `há ${hours} horas`;
+    if (hours < 24) return hours === 1 ? "HÁ 1H" : `HÁ ${hours}H`;
     const days = Math.floor(hours / 24);
-    if (days === 1) return "ontem";
-    if (days < 30) return `há ${days} dias`;
+    if (days === 1) return "ONTEM";
+    if (days < 30) return `HÁ ${days} DIAS`;
     const months = Math.floor(days / 30);
-    return months === 1 ? "há 1 mês" : `há ${months} meses`;
+    return months === 1 ? "HÁ 1 MÊS" : `HÁ ${months} MESES`;
   }
 
-  function formatLocationLabel(job) {
+  function formatLocationParts(job) {
     const cidade = (job.cidade || "").trim();
-    const uf = (job.uf || "").trim();
+    const uf = (job.uf || "").trim().toUpperCase();
     const estado = (job.estado || "").trim();
 
-    if (cidade && uf && uf !== "NACIONAL") {
-      return `${cidade} - ${uf}`;
-    }
     if (uf === "NACIONAL") {
-      return cidade ? `${cidade} (Nacional)` : "Nacional / Todo o Brasil";
+      return {
+        ufCode: "BR",
+        place: cidade ? `${cidade} · Nacional` : "Nacional",
+      };
+    }
+    if (uf && cidade) {
+      return { ufCode: uf, place: cidade };
     }
     if (uf && estado && estado !== "Não informado") {
-      return `${estado} (${uf})`;
+      return { ufCode: uf, place: estado };
     }
     if (uf) {
-      return uf;
+      return { ufCode: uf, place: "" };
     }
     if (cidade) {
-      return cidade;
+      return { ufCode: "BR", place: cidade };
     }
-    return "Brasil / Local não especificado";
+    return { ufCode: "BR", place: "Local não especificado" };
+  }
+
+  function formatLocationPlain(job) {
+    const { ufCode, place } = formatLocationParts(job);
+    return place ? `${place} (${ufCode})` : ufCode;
   }
 
   function loadSavedIds() {
@@ -244,7 +265,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       dom.toast.classList.remove("show");
-    }, 2400);
+    }, 2200);
   }
 
   /* -------------------------------------------------------------------------- */
@@ -286,7 +307,9 @@
       if (state.onlyNew) params.set("novas", "1");
 
       const qs = params.toString();
-      const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      const target = qs
+        ? `${window.location.pathname}?${qs}`
+        : window.location.pathname;
       window.history.replaceState(null, "", target);
     } catch (_) {}
   }
@@ -317,25 +340,26 @@
 
     if (nacionalCount > 0) {
       options.push(
-        `<option value="NACIONAL">Nacional / Todo o Brasil (${nacionalCount})</option>`
+        `<option value="NACIONAL">Nacional / Brasil (${nacionalCount})</option>`
       );
     }
 
     for (const [sigla, nome] of ESTADOS_BR) {
       const count = countsByUf.get(sigla) || 0;
       const suffix = count > 0 ? ` (${count})` : "";
-      options.push(`<option value="${sigla}">${sigla} — ${nome}${suffix}</option>`);
+      options.push(
+        `<option value="${sigla}">${sigla} — ${nome}${suffix}</option>`
+      );
     }
 
     if (unknownCount > 0) {
       options.push(
-        `<option value="NAO_INFORMADO">Local não especificado (${unknownCount})</option>`
+        `<option value="NAO_INFORMADO">Sem UF definida (${unknownCount})</option>`
       );
     }
 
     dom.filterUf.innerHTML = options.join("");
 
-    // Mantém seleção se válida
     const exists = Array.from(dom.filterUf.options).some(
       (opt) => opt.value === state.uf
     );
@@ -362,12 +386,12 @@
 
     const ufLabel =
       state.uf === "TODOS"
-        ? "Todas as cidades"
+        ? "Todas"
         : state.uf === "NACIONAL"
-        ? "Todas as cidades (Nacional)"
+        ? "Todas (BR)"
         : state.uf === "NAO_INFORMADO"
-        ? "Todas (sem cidade)"
-        : `Todas as cidades (${state.uf})`;
+        ? "Todas"
+        : `Todas (${state.uf})`;
 
     const options = [`<option value="TODAS">${escapeHtml(ufLabel)}</option>`];
 
@@ -384,7 +408,8 @@
       state.cidade = "TODAS";
     }
     dom.filterCidade.value = state.cidade;
-    dom.filterCidade.disabled = sortedCities.length === 0 && state.uf !== "TODOS";
+    dom.filterCidade.disabled =
+      sortedCities.length === 0 && state.uf !== "TODOS";
   }
 
   /* -------------------------------------------------------------------------- */
@@ -392,33 +417,27 @@
   /* -------------------------------------------------------------------------- */
 
   function matchesBaseFilters(job, nowMs, { ignoreType = false } = {}) {
-    // Filtro Salvas
     if (state.onlySaved && !state.savedIds.has(job.id)) {
       return false;
     }
 
-    // Filtro Novas 48h
     if (state.onlyNew && !isJobNew(job, nowMs)) {
       return false;
     }
 
-    // Filtro UF
     if (state.uf !== "TODOS") {
       const jobUf = (job.uf || "").trim().toUpperCase() || "NAO_INFORMADO";
       if (jobUf !== state.uf) return false;
     }
 
-    // Filtro Cidade
     if (state.cidade !== "TODAS") {
       if ((job.cidade || "").trim() !== state.cidade) return false;
     }
 
-    // Filtro Tipo
     if (!ignoreType && state.tipo !== "TODOS") {
       if ((job.tipo || "") !== state.tipo) return false;
     }
 
-    // Busca por palavra-chave (suporta múltiplas palavras combinadas)
     const normalizedQuery = normalizeText(state.query);
     if (normalizedQuery) {
       const terms = normalizedQuery.split(/\s+/).filter(Boolean);
@@ -451,7 +470,7 @@
 
     dom.typeChips.querySelectorAll("[data-count-type]").forEach((el) => {
       const key = el.getAttribute("data-count-type");
-      el.textContent = String(counts[key] ?? 0);
+      el.textContent = `[${counts[key] ?? 0}]`;
     });
   }
 
@@ -467,7 +486,6 @@
       matchesBaseFilters(job, nowMs)
     );
 
-    // Ordenação
     matched.sort((a, b) => {
       if (state.sort === "antigas") {
         return a._pubMs - b._pubMs;
@@ -478,7 +496,6 @@
         const cmp = ufA.localeCompare(ufB, "pt-BR");
         return cmp !== 0 ? cmp : b._pubMs - a._pubMs;
       }
-      // padrão: mais recentes
       return b._pubMs - a._pubMs;
     });
 
@@ -498,18 +515,25 @@
     dom.filterSort.value = state.sort;
     dom.filterOnlyNew.checked = state.onlyNew;
 
-    dom.typeChips.querySelectorAll(".type-chip").forEach((btn) => {
+    dom.typeChips.querySelectorAll(".type-tab").forEach((btn) => {
       const isSelected = btn.getAttribute("data-type") === state.tipo;
       btn.classList.toggle("active", isSelected);
       btn.setAttribute("aria-pressed", String(isSelected));
     });
 
-    // Botão Salvas no cabeçalho
+    // Destaca termo rápido se ativo
+    const normQ = normalizeText(state.query);
+    document.querySelectorAll("[data-quick-term]").forEach((btn) => {
+      const term = normalizeText(btn.getAttribute("data-quick-term"));
+      btn.classList.toggle("is-active", Boolean(normQ) && normQ === term);
+    });
+
+    // Estado do botão Salvas no expediente superior
     dom.savedCountBadge.textContent = String(state.savedIds.size);
     dom.btnToggleSaved.setAttribute("aria-pressed", String(state.onlySaved));
-    dom.btnToggleSaved.classList.toggle("border-rose-400", state.onlySaved);
-    dom.btnToggleSaved.classList.toggle("bg-rose-50", state.onlySaved);
-    dom.btnToggleSaved.classList.toggle("dark:bg-rose-950/40", state.onlySaved);
+    dom.btnToggleSaved.classList.toggle("text-royal", state.onlySaved);
+    dom.btnToggleSaved.classList.toggle("dark:text-royal-light", state.onlySaved);
+    dom.btnToggleSaved.classList.toggle("font-semibold", state.onlySaved);
 
     const hasActiveFilter =
       state.uf !== "TODOS" ||
@@ -534,18 +558,20 @@
     dom.statTotalFiltered.textContent = String(totalFiltered);
     dom.statTotalAll.textContent =
       totalFiltered !== totalAll ? ` de ${totalAll}` : "";
+    dom.statTotalLabel.textContent =
+      totalFiltered === 1 ? " vaga encontrada" : " vagas encontradas";
     dom.statNew48h.textContent = String(newCount);
     dom.statLastUpdated.textContent = formatDateTimePtBR(state.lastUpdated);
 
     if (totalFiltered === 0) {
-      dom.resultsSummary.textContent = "0 vagas encontradas";
+      dom.resultsSummary.textContent = "0 editais encontrados";
     } else if (totalFiltered === totalAll) {
       dom.resultsSummary.textContent =
         totalFiltered === 1
-          ? "1 vaga encontrada no Brasil"
-          : `${totalFiltered} vagas encontradas no Brasil`;
+          ? "1 registro indexado"
+          : `${totalFiltered} registros indexados`;
     } else {
-      dom.resultsSummary.textContent = `Exibindo ${totalFiltered} de ${totalAll} vagas`;
+      dom.resultsSummary.textContent = `Exibindo ${totalFiltered} de ${totalAll} registros`;
     }
   }
 
@@ -555,14 +581,14 @@
     if (state.uf !== "TODOS") {
       const label =
         state.uf === "NACIONAL"
-          ? "Nacional"
+          ? "UF: NACIONAL"
           : state.uf === "NAO_INFORMADO"
-          ? "Sem UF"
+          ? "SEM UF"
           : `UF: ${state.uf}`;
       pills.push({ key: "uf", label });
     }
     if (state.cidade !== "TODAS") {
-      pills.push({ key: "cidade", label: `Cidade: ${state.cidade}` });
+      pills.push({ key: "cidade", label: `CIDADE: ${state.cidade}` });
     }
     if (state.tipo !== "TODOS") {
       pills.push({ key: "tipo", label: state.tipo });
@@ -571,10 +597,10 @@
       pills.push({ key: "query", label: `"${state.query.trim()}"` });
     }
     if (state.onlyNew) {
-      pills.push({ key: "onlyNew", label: "Novas (48h)" });
+      pills.push({ key: "onlyNew", label: "NOVAS (48H)" });
     }
     if (state.onlySaved) {
-      pills.push({ key: "onlySaved", label: "Apenas salvas" });
+      pills.push({ key: "onlySaved", label: "SALVAS" });
     }
 
     dom.activeFilterPills.innerHTML = pills
@@ -583,11 +609,11 @@
         <button
           type="button"
           data-remove-filter="${pill.key}"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-brand-200 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 dark:hover:bg-brand-900/70 transition-colors"
+          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] border border-royal/40 dark:border-royal-light/40 bg-white dark:bg-graphite-card font-mono text-[10px] uppercase tracking-[0.06em] text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg transition-colors cursor-pointer"
           title="Remover filtro"
         >
           <span>${escapeHtml(pill.label)}</span>
-          <span aria-hidden="true" class="text-brand-600 dark:text-brand-400">×</span>
+          <span aria-hidden="true">×</span>
         </button>
       `
       )
@@ -595,15 +621,13 @@
   }
 
   function buildJobCardHtml(job, nowMs) {
+    const isClosed = job._isClosed;
     const isNew = isJobNew(job, nowMs);
     const isSaved = state.savedIds.has(job.id);
     const tipo = job.tipo || "CLT/PJ";
-    const typeClass =
-      TYPE_STYLES[tipo] ||
-      "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700";
 
-    const locationLabel = formatLocationLabel(job);
-    const orgao = (job.orgao || "").trim() || (job.fonte || "Fonte externa");
+    const { ufCode, place } = formatLocationParts(job);
+    const orgao = (job.orgao || "").trim() || (job.fonte || "Fonte pública");
     const fonte = (job.fonte || "").trim();
     const showSeparateFonte =
       fonte && normalizeText(fonte) !== normalizeText(orgao);
@@ -613,124 +637,116 @@
     const url = safeUrl(job.link);
 
     const summaryHtml = job.resumo
-      ? `<p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(
+      ? `<p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted line-clamp-2 leading-relaxed">${escapeHtml(
           job.resumo
         )}</p>`
       : "";
 
+    const cardStateClass = isClosed
+      ? "is-closed-card"
+      : isNew
+      ? "is-new-card"
+      : "";
+
     return `
-      <article class="job-card ${isNew ? "is-new-card" : ""}">
+      <article class="job-card group ${cardStateClass}">
         <div>
-          <!-- Linha superior: badges e ações -->
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${typeClass}">
-                ${escapeHtml(tipo)}
-              </span>
+          <!-- Linha de catálogo: UF / Cidade, Tipo e Selos -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-hairline dark:border-graphite-border">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
+              <span class="font-semibold text-royal dark:text-royal-light">${escapeHtml(ufCode)}</span>
               ${
-                isNew
-                  ? `<span class="badge-nova" title="Publicada ou adicionada nas últimas 48 horas">
-                       <span class="badge-nova-dot"></span>Nova
-                     </span>`
+                place
+                  ? `<span class="text-rule dark:text-graphite-border" aria-hidden="true">/</span>
+                     <span class="text-ink dark:text-graphite-ink font-medium">${escapeHtml(place)}</span>`
                   : ""
               }
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                data-action="save"
-                data-id="${escapeHtml(job.id)}"
-                class="w-8 h-8 rounded-lg flex items-center justify-center border ${
-                  isSaved
-                    ? "border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400"
-                    : "border-transparent text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                } transition-colors"
-                aria-label="${isSaved ? "Remover dos favoritos" : "Salvar vaga"}"
-                title="${isSaved ? "Remover dos favoritos" : "Salvar vaga"}"
-              >
-                <svg class="w-4 h-4" fill="${isSaved ? "currentColor" : "none"}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                data-action="share"
-                data-id="${escapeHtml(job.id)}"
-                class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                aria-label="Compartilhar vaga"
-                title="Compartilhar vaga"
-              >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-              </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="tag-tipo">${escapeHtml(tipo)}</span>
+              ${
+                isClosed
+                  ? `<span class="stamp-closed" title="Edital ou prazo encerrado">Encerrada</span>`
+                  : isNew
+                  ? `<span class="tag-nova" title="Publicada ou adicionada nas últimas 48 horas">Nova</span>`
+                  : ""
+              }
             </div>
           </div>
 
-          <!-- Título / Cargo -->
-          <h2 class="text-base sm:text-[17px] font-bold text-slate-900 dark:text-white leading-snug">
+          <!-- Título em serifada editorial -->
+          <h2 class="font-serif text-[1.2rem] sm:text-[1.28rem] font-medium leading-[1.3] tracking-[-0.01em] ${
+            isClosed
+              ? "text-muted dark:text-graphite-muted"
+              : "text-ink dark:text-graphite-ink"
+          }">
             <a
               href="${escapeHtml(url)}"
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-brand-700 dark:hover:text-brand-400 transition-colors"
+              class="hover:text-royal dark:hover:text-royal-light hover:underline decoration-1 underline-offset-4 transition-colors"
             >
               ${escapeHtml(job.titulo)}
             </a>
           </h2>
 
-          <!-- Metadados: Órgão/Fonte e Localização -->
-          <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <div class="flex items-start gap-2">
-              <svg class="w-4 h-4 mt-0.5 text-slate-400 dark:text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-              <span>
-                <strong class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(orgao)}</strong>${
-                  showSeparateFonte
-                    ? ` <span class="text-slate-400 dark:text-slate-500">• via ${escapeHtml(fonte)}</span>`
-                    : ""
-                }
-              </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <span>${escapeHtml(locationLabel)}</span>
-            </div>
-          </div>
+          <!-- Órgão / Empresa e Fonte -->
+          <p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted leading-snug">
+            <strong class="font-medium text-ink dark:text-graphite-ink">${escapeHtml(orgao)}</strong>${
+              showSeparateFonte
+                ? ` <span class="text-rule dark:text-graphite-border mx-1">·</span> <span>${escapeHtml(fonte)}</span>`
+                : ""
+            }
+          </p>
 
           ${summaryHtml}
         </div>
 
-        <!-- Rodapé do card: data + botão de ação -->
-        <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+        <!-- Rodapé seco: data em monoespaçada, ações discretas e link direto -->
+        <div class="mt-4 pt-3 border-t border-hairline dark:border-graphite-border flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted dark:text-graphite-muted">
             <time datetime="${escapeHtml(job.data_publicacao || "")}">
               ${escapeHtml(dateFormatted)}${
                 relativeLabel ? ` · ${escapeHtml(relativeLabel)}` : ""
               }
             </time>
+
+            <span class="text-rule dark:text-graphite-border" aria-hidden="true">|</span>
+
+            <button
+              type="button"
+              data-action="save"
+              data-id="${escapeHtml(job.id)}"
+              class="hover:text-royal dark:hover:text-royal-light transition-colors cursor-pointer ${
+                isSaved
+                  ? "text-royal dark:text-royal-light font-semibold"
+                  : ""
+              }"
+              aria-label="${isSaved ? "Remover das salvas" : "Salvar vaga"}"
+            >
+              ${isSaved ? "Salva" : "Salvar"}
+            </button>
+
+            <button
+              type="button"
+              data-action="share"
+              data-id="${escapeHtml(job.id)}"
+              class="hover:text-royal dark:hover:text-royal-light transition-colors cursor-pointer"
+              aria-label="Copiar link da vaga"
+            >
+              Link
+            </button>
           </div>
 
           <a
             href="${escapeHtml(url)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm shadow-brand-600/20 transition-all"
+            class="inline-flex items-center gap-1 text-[13.5px] font-semibold text-royal dark:text-royal-light hover:text-royal-hover hover:underline decoration-1 underline-offset-4 transition-colors shrink-0"
           >
-            <span>Ver Edital / Inscrição</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
+            <span>Acessar edital</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
           </a>
         </div>
       </article>
@@ -794,6 +810,7 @@
         return {
           ...job,
           _pubMs: pubDate ? pubDate.getTime() : 0,
+          _isClosed: isJobClosed(job),
           _searchIndex: normalizeText(
             [
               job.titulo,
@@ -819,8 +836,8 @@
       dom.errorMessage.textContent = isFileProtocol
         ? "Você abriu o arquivo diretamente pelo navegador (file://), o que bloqueia a leitura de data/vagas.json por segurança. Abra com um servidor local (ex: python -m http.server) ou hospede no GitHub Pages."
         : `Não foi possível ler data/vagas.json (${err.message}). Execute o script scraper/atualizar_vagas.py e recarregue a página.`;
-      dom.statLastUpdated.textContent = "Indisponível";
-      dom.resultsSummary.textContent = "Erro ao carregar vagas";
+      dom.statLastUpdated.textContent = "INDISPONÍVEL";
+      dom.resultsSummary.textContent = "Erro ao carregar mural";
     }
   }
 
@@ -846,7 +863,7 @@
       showToast("Vaga removida das salvas");
     } else {
       state.savedIds.add(jobId);
-      showToast("Vaga salva nos favoritos");
+      showToast("Vaga salva no navegador");
     }
     persistSavedIds();
     applyFilters({ resetPagination: false });
@@ -858,7 +875,7 @@
 
     const shareData = {
       title: `PsicoVagas BR — ${job.titulo}`,
-      text: `${job.titulo} (${formatLocationLabel(job)})`,
+      text: `${job.titulo} — ${formatLocationPlain(job)}`,
       url: job.link,
     };
 
@@ -871,9 +888,9 @@
 
     try {
       await navigator.clipboard.writeText(`${job.titulo}\n${job.link}`);
-      showToast("Link da vaga copiado!");
+      showToast("Link copiado");
     } catch (_) {
-      showToast("Abra a vaga para copiar o endereço.");
+      showToast("Abra o edital para copiar o endereço");
     }
   }
 
@@ -890,7 +907,6 @@
       applyFilters();
     });
 
-    // Busca com debounce suave
     let searchTimer = null;
     dom.searchInput.addEventListener("input", (event) => {
       const val = event.target.value;
@@ -909,7 +925,6 @@
       applyFilters();
     });
 
-    // Termos rápidos sugeridos
     document.querySelectorAll("[data-quick-term]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const term = btn.getAttribute("data-quick-term") || "";
@@ -919,15 +934,13 @@
       });
     });
 
-    // Chips de tipo
     dom.typeChips.addEventListener("click", (event) => {
-      const btn = event.target.closest(".type-chip");
+      const btn = event.target.closest(".type-tab");
       if (!btn) return;
       state.tipo = btn.getAttribute("data-type") || "TODOS";
       applyFilters();
     });
 
-    // Filtro UF (atualiza cidades dinamicamente)
     dom.filterUf.addEventListener("change", (event) => {
       state.uf = event.target.value;
       state.cidade = "TODAS";
@@ -935,30 +948,25 @@
       applyFilters();
     });
 
-    // Filtro Cidade
     dom.filterCidade.addEventListener("change", (event) => {
       state.cidade = event.target.value;
       applyFilters();
     });
 
-    // Ordenação
     dom.filterSort.addEventListener("change", (event) => {
       state.sort = event.target.value;
       applyFilters();
     });
 
-    // Somente novas (48h)
     dom.filterOnlyNew.addEventListener("change", (event) => {
       state.onlyNew = event.target.checked;
       applyFilters();
     });
 
-    // Limpar filtros
     dom.btnResetFilters.addEventListener("click", resetAllFilters);
     dom.btnEmptyReset.addEventListener("click", resetAllFilters);
     dom.btnRetryLoad.addEventListener("click", loadJobsData);
 
-    // Remover filtro individual via pill
     dom.activeFilterPills.addEventListener("click", (event) => {
       const btn = event.target.closest("[data-remove-filter]");
       if (!btn) return;
@@ -981,7 +989,6 @@
       applyFilters();
     });
 
-    // Ações nos cards (salvar e compartilhar)
     dom.jobsGrid.addEventListener("click", (event) => {
       const btn = event.target.closest("button[data-action]");
       if (!btn) return;
@@ -992,13 +999,11 @@
       if (action === "share") handleShareJob(id);
     });
 
-    // Carregar mais
     dom.btnLoadMore.addEventListener("click", () => {
       state.visibleCount += PAGE_SIZE;
       renderJobsList(Date.now());
     });
 
-    // Botão voltar ao topo
     window.addEventListener(
       "scroll",
       () => {
