@@ -1,14 +1,15 @@
 /**
  * PsicoVagas BR — Lógica do frontend (JavaScript puro)
- * Mantém leitura de data/vagas.json, filtros combináveis (UF, Cidade dinâmica,
- * Tipo, Palavra-chave, Novas 48h, Salvas), tema claro/escuro e favoritos,
- * renderizados na estética editorial de mural de editais.
+ * Gerencia as duas abas editoriais:
+ *   1. Vagas Abertas (data/vagas.json)
+ *   2. Radar — Previstos / Possíveis (data/futuras.json)
  */
 
 (function () {
   "use strict";
 
   const DATA_URL = "data/vagas.json";
+  const RADAR_DATA_URL = "data/futuras.json";
   const STORAGE_THEME_KEY = "psicovagas_theme";
   const STORAGE_SAVED_KEY = "psicovagas_saved_ids";
   const NEW_THRESHOLD_MS = 48 * 60 * 60 * 1000; // 48 horas
@@ -44,6 +45,14 @@
     ["TO", "Tocantins"],
   ];
 
+  const RADAR_STAGE_CLASSES = {
+    "Banca definida": "stage-banca",
+    "Comissão formada": "stage-comissao",
+    Autorizado: "stage-autorizado",
+    Previsto: "stage-previsto",
+    "Rumor / Em estudo": "stage-rumor",
+  };
+
   // Padrões explícitos para sinalizar carimbo "ENCERRADA" caso não haja flag booleana no JSON
   const CLOSED_TITLE_PATTERNS = [
     /\binscricoes\s+encerradas\b/,
@@ -56,7 +65,11 @@
     /\bhomologacao\b/,
   ];
 
+  // Estado global: aba ativa + Vagas Abertas + Radar
   const state = {
+    activeTab: "abertas", // "abertas" | "radar"
+
+    // Vagas Abertas
     allJobs: [],
     filteredJobs: [],
     lastUpdated: null,
@@ -69,18 +82,38 @@
     onlySaved: false,
     visibleCount: PAGE_SIZE,
     savedIds: loadSavedIds(),
+
+    // Radar (Previstos / Possíveis)
+    radarAll: [],
+    radarFiltered: [],
+    radarLastUpdated: null,
+    radarLoaded: false,
+    radarUf: "TODOS",
+    radarStage: "TODOS",
+    radarQuery: "",
+    radarVisibleCount: PAGE_SIZE,
   };
 
   const dom = {
+    // Cabeçalho & Abas principais
     themeToggle: document.getElementById("theme-toggle"),
     btnToggleSaved: document.getElementById("btn-toggle-saved"),
     savedCountBadge: document.getElementById("saved-count-badge"),
     statTotalFiltered: document.getElementById("stat-total-filtered"),
     statTotalAll: document.getElementById("stat-total-all"),
     statTotalLabel: document.getElementById("stat-total-label"),
+    statNewDivider: document.getElementById("stat-new-divider"),
     statNew48h: document.getElementById("stat-new-48h"),
     statNewBtn: document.getElementById("stat-new-btn"),
     statLastUpdated: document.getElementById("stat-last-updated"),
+    tabBtnAbertas: document.getElementById("tab-btn-abertas"),
+    tabBtnRadar: document.getElementById("tab-btn-radar"),
+    tabCountAbertas: document.getElementById("tab-count-abertas"),
+    tabCountRadar: document.getElementById("tab-count-radar"),
+    panelAbertas: document.getElementById("panel-abertas"),
+    panelRadar: document.getElementById("panel-radar"),
+
+    // Controles Vagas Abertas
     searchInput: document.getElementById("search-input"),
     clearSearchBtn: document.getElementById("clear-search-btn"),
     typeChips: document.getElementById("type-chips"),
@@ -101,6 +134,27 @@
     loadMoreWrapper: document.getElementById("load-more-wrapper"),
     btnLoadMore: document.getElementById("btn-load-more"),
     loadMoreRemaining: document.getElementById("load-more-remaining"),
+
+    // Controles Radar (Previstos / Possíveis)
+    radarSearchInput: document.getElementById("radar-search-input"),
+    radarClearSearchBtn: document.getElementById("radar-clear-search-btn"),
+    radarFilterUf: document.getElementById("radar-filter-uf"),
+    radarStageChips: document.getElementById("radar-stage-chips"),
+    radarBtnReset: document.getElementById("radar-btn-reset"),
+    radarResultsSummary: document.getElementById("radar-results-summary"),
+    radarActivePills: document.getElementById("radar-active-pills"),
+    radarLoadingState: document.getElementById("radar-loading-state"),
+    radarErrorState: document.getElementById("radar-error-state"),
+    radarErrorMessage: document.getElementById("radar-error-message"),
+    radarBtnRetry: document.getElementById("radar-btn-retry"),
+    radarEmptyState: document.getElementById("radar-empty-state"),
+    radarBtnEmptyReset: document.getElementById("radar-btn-empty-reset"),
+    radarGrid: document.getElementById("radar-grid"),
+    radarLoadMoreWrapper: document.getElementById("radar-load-more-wrapper"),
+    radarBtnLoadMore: document.getElementById("radar-btn-load-more"),
+    radarLoadMoreRemaining: document.getElementById("radar-load-more-remaining"),
+
+    // Utilitários
     btnBackTop: document.getElementById("btn-back-top"),
     toast: document.getElementById("toast"),
     toastMessage: document.getElementById("toast-message"),
@@ -208,30 +262,36 @@
     return months === 1 ? "HÁ 1 MÊS" : `HÁ ${months} MESES`;
   }
 
+  function getStateNameByUf(uf) {
+    const found = ESTADOS_BR.find(([sigla]) => sigla === uf);
+    return found ? found[1] : "";
+  }
+
   function formatLocationParts(job) {
     const cidade = (job.cidade || "").trim();
-    const uf = (job.uf || "").trim().toUpperCase();
-    const estado = (job.estado || "").trim();
+    const ufRaw = (job.uf || "").trim();
+    const ufUpper = ufRaw.toUpperCase();
+    const estado = (job.estado || "").trim() || getStateNameByUf(ufUpper);
 
-    if (uf === "NACIONAL") {
+    if (ufUpper === "NACIONAL") {
       return {
-        ufCode: "BR",
-        place: cidade ? `${cidade} · Nacional` : "Nacional",
+        ufCode: "NACIONAL",
+        place: cidade || "",
       };
     }
-    if (uf && cidade) {
-      return { ufCode: uf, place: cidade };
-    }
-    if (uf && estado && estado !== "Não informado") {
-      return { ufCode: uf, place: estado };
-    }
-    if (uf) {
-      return { ufCode: uf, place: "" };
+    if (ufUpper === "INDEFINIDA" || !ufRaw) {
+      return {
+        ufCode: "BR",
+        place: cidade || "Abrangência a definir",
+      };
     }
     if (cidade) {
-      return { ufCode: "BR", place: cidade };
+      return { ufCode: ufUpper, place: cidade };
     }
-    return { ufCode: "BR", place: "Local não especificado" };
+    if (estado && estado !== "Não informado") {
+      return { ufCode: ufUpper, place: estado };
+    }
+    return { ufCode: ufUpper, place: "" };
   }
 
   function formatLocationPlain(job) {
@@ -280,18 +340,78 @@
   }
 
   /* -------------------------------------------------------------------------- */
+  /* Abas principais (Vagas Abertas / Radar)                                    */
+  /* -------------------------------------------------------------------------- */
+
+  function switchMainTab(tabName) {
+    state.activeTab = tabName === "radar" ? "radar" : "abertas";
+    const isRadar = state.activeTab === "radar";
+
+    dom.tabBtnAbertas.classList.toggle("active", !isRadar);
+    dom.tabBtnAbertas.setAttribute("aria-selected", String(!isRadar));
+    dom.tabBtnRadar.classList.toggle("active", isRadar);
+    dom.tabBtnRadar.setAttribute("aria-selected", String(isRadar));
+
+    dom.panelAbertas.classList.toggle("hidden", isRadar);
+    dom.panelRadar.classList.toggle("hidden", !isRadar);
+
+    renderMastheadStats();
+    syncFiltersToUrl();
+  }
+
+  function renderMastheadStats() {
+    const nowMs = Date.now();
+    if (state.activeTab === "radar") {
+      const totalAll = state.radarAll.length;
+      const totalFiltered = state.radarFiltered.length;
+
+      dom.statTotalFiltered.textContent = String(totalFiltered);
+      dom.statTotalAll.textContent =
+        totalFiltered !== totalAll ? ` de ${totalAll}` : "";
+      dom.statTotalLabel.textContent =
+        totalFiltered === 1 ? " sinal no radar" : " sinais no radar";
+      dom.statLastUpdated.textContent = formatDateTimePtBR(
+        state.radarLastUpdated || state.lastUpdated
+      );
+      dom.statNewDivider.classList.add("hidden");
+      dom.statNewBtn.classList.add("hidden");
+      return;
+    }
+
+    const totalAll = state.allJobs.length;
+    const totalFiltered = state.filteredJobs.length;
+    const newCount = state.allJobs.filter((job) => isJobNew(job, nowMs)).length;
+
+    dom.statTotalFiltered.textContent = String(totalFiltered);
+    dom.statTotalAll.textContent =
+      totalFiltered !== totalAll ? ` de ${totalAll}` : "";
+    dom.statTotalLabel.textContent =
+      totalFiltered === 1 ? " vaga encontrada" : " vagas encontradas";
+    dom.statNew48h.textContent = String(newCount);
+    dom.statLastUpdated.textContent = formatDateTimePtBR(state.lastUpdated);
+    dom.statNewDivider.classList.remove("hidden");
+    dom.statNewBtn.classList.remove("hidden");
+  }
+
+  /* -------------------------------------------------------------------------- */
   /* Sincronização com parâmetros de URL                                        */
   /* -------------------------------------------------------------------------- */
 
   function readFiltersFromUrl() {
     try {
       const params = new URLSearchParams(window.location.search);
+      if (params.get("aba") === "radar") state.activeTab = "radar";
+      // Filtros de Vagas Abertas
       if (params.get("uf")) state.uf = params.get("uf");
       if (params.get("cidade")) state.cidade = params.get("cidade");
       if (params.get("tipo")) state.tipo = params.get("tipo");
       if (params.get("q")) state.query = params.get("q");
       if (params.get("ordem")) state.sort = params.get("ordem");
       if (params.get("novas") === "1") state.onlyNew = true;
+      // Filtros do Radar
+      if (params.get("ruf")) state.radarUf = params.get("ruf");
+      if (params.get("estagio")) state.radarStage = params.get("estagio");
+      if (params.get("rq")) state.radarQuery = params.get("rq");
     } catch (_) {}
   }
 
@@ -299,12 +419,19 @@
     if (window.location.protocol === "file:") return;
     try {
       const params = new URLSearchParams();
-      if (state.uf !== "TODOS") params.set("uf", state.uf);
-      if (state.cidade !== "TODAS") params.set("cidade", state.cidade);
-      if (state.tipo !== "TODOS") params.set("tipo", state.tipo);
-      if (state.query.trim()) params.set("q", state.query.trim());
-      if (state.sort !== "recentes") params.set("ordem", state.sort);
-      if (state.onlyNew) params.set("novas", "1");
+      if (state.activeTab === "radar") {
+        params.set("aba", "radar");
+        if (state.radarUf !== "TODOS") params.set("ruf", state.radarUf);
+        if (state.radarStage !== "TODOS") params.set("estagio", state.radarStage);
+        if (state.radarQuery.trim()) params.set("rq", state.radarQuery.trim());
+      } else {
+        if (state.uf !== "TODOS") params.set("uf", state.uf);
+        if (state.cidade !== "TODAS") params.set("cidade", state.cidade);
+        if (state.tipo !== "TODOS") params.set("tipo", state.tipo);
+        if (state.query.trim()) params.set("q", state.query.trim());
+        if (state.sort !== "recentes") params.set("ordem", state.sort);
+        if (state.onlyNew) params.set("novas", "1");
+      }
 
       const qs = params.toString();
       const target = qs
@@ -315,7 +442,7 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* População dinâmica dos selects (UF e Cidade)                               */
+  /* ABA 1: VAGAS ABERTAS — Selects, Filtros e Renderização                     */
   /* -------------------------------------------------------------------------- */
 
   function populateUfSelect() {
@@ -412,10 +539,6 @@
       sortedCities.length === 0 && state.uf !== "TODOS";
   }
 
-  /* -------------------------------------------------------------------------- */
-  /* Filtragem e Ordenação                                                      */
-  /* -------------------------------------------------------------------------- */
-
   function matchesBaseFilters(job, nowMs, { ignoreType = false } = {}) {
     if (state.onlySaved && !state.savedIds.has(job.id)) {
       return false;
@@ -500,9 +623,11 @@
     });
 
     state.filteredJobs = matched;
+    dom.tabCountAbertas.textContent = String(state.allJobs.length);
     syncControlsToState();
     syncFiltersToUrl();
-    renderStats(nowMs);
+    renderOpenSummary();
+    renderMastheadStats();
     renderActiveFilterPills();
     renderJobsList(nowMs);
   }
@@ -521,14 +646,12 @@
       btn.setAttribute("aria-pressed", String(isSelected));
     });
 
-    // Destaca termo rápido se ativo
     const normQ = normalizeText(state.query);
     document.querySelectorAll("[data-quick-term]").forEach((btn) => {
       const term = normalizeText(btn.getAttribute("data-quick-term"));
       btn.classList.toggle("is-active", Boolean(normQ) && normQ === term);
     });
 
-    // Estado do botão Salvas no expediente superior
     dom.savedCountBadge.textContent = String(state.savedIds.size);
     dom.btnToggleSaved.setAttribute("aria-pressed", String(state.onlySaved));
     dom.btnToggleSaved.classList.toggle("text-royal", state.onlySaved);
@@ -546,22 +669,9 @@
     dom.btnResetFilters.classList.toggle("hidden", !hasActiveFilter);
   }
 
-  /* -------------------------------------------------------------------------- */
-  /* Renderização                                                               */
-  /* -------------------------------------------------------------------------- */
-
-  function renderStats(nowMs) {
+  function renderOpenSummary() {
     const totalAll = state.allJobs.length;
     const totalFiltered = state.filteredJobs.length;
-    const newCount = state.allJobs.filter((job) => isJobNew(job, nowMs)).length;
-
-    dom.statTotalFiltered.textContent = String(totalFiltered);
-    dom.statTotalAll.textContent =
-      totalFiltered !== totalAll ? ` de ${totalAll}` : "";
-    dom.statTotalLabel.textContent =
-      totalFiltered === 1 ? " vaga encontrada" : " vagas encontradas";
-    dom.statNew48h.textContent = String(newCount);
-    dom.statLastUpdated.textContent = formatDateTimePtBR(state.lastUpdated);
 
     if (totalFiltered === 0) {
       dom.resultsSummary.textContent = "0 editais encontrados";
@@ -785,7 +895,342 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* Carregamento de dados (data/vagas.json)                                    */
+  /* ABA 2: RADAR (PREVISTOS / POSSÍVEIS) — Selects, Filtros e Renderização     */
+  /* -------------------------------------------------------------------------- */
+
+  function normalizeRadarUfKey(rawUf) {
+    const clean = String(rawUf || "").trim();
+    const upper = clean.toUpperCase();
+    if (!clean || upper === "INDEFINIDA") return "INDEFINIDA";
+    if (upper === "NACIONAL") return "NACIONAL";
+    return upper;
+  }
+
+  function populateRadarUfSelect() {
+    const countsByUf = new Map();
+    let nacionalCount = 0;
+    let unknownCount = 0;
+
+    for (const item of state.radarAll) {
+      const ufKey = normalizeRadarUfKey(item.uf);
+      if (ufKey === "NACIONAL") {
+        nacionalCount++;
+      } else if (ufKey === "INDEFINIDA") {
+        unknownCount++;
+      } else {
+        countsByUf.set(ufKey, (countsByUf.get(ufKey) || 0) + 1);
+      }
+    }
+
+    const options = [
+      `<option value="TODOS">Todos os estados (${state.radarAll.length})</option>`,
+    ];
+
+    if (nacionalCount > 0) {
+      options.push(
+        `<option value="NACIONAL">Nacional / Brasil (${nacionalCount})</option>`
+      );
+    }
+
+    for (const [sigla, nome] of ESTADOS_BR) {
+      const count = countsByUf.get(sigla) || 0;
+      const suffix = count > 0 ? ` (${count})` : "";
+      options.push(
+        `<option value="${sigla}">${sigla} — ${nome}${suffix}</option>`
+      );
+    }
+
+    if (unknownCount > 0) {
+      options.push(
+        `<option value="INDEFINIDA">Abrangência indefinida (${unknownCount})</option>`
+      );
+    }
+
+    dom.radarFilterUf.innerHTML = options.join("");
+
+    const exists = Array.from(dom.radarFilterUf.options).some(
+      (opt) => opt.value === state.radarUf
+    );
+    if (!exists) state.radarUf = "TODOS";
+    dom.radarFilterUf.value = state.radarUf;
+  }
+
+  function matchesRadarFilters(item, { ignoreStage = false } = {}) {
+    if (state.radarUf !== "TODOS") {
+      if (normalizeRadarUfKey(item.uf) !== state.radarUf) return false;
+    }
+
+    if (!ignoreStage && state.radarStage !== "TODOS") {
+      if ((item.estagio || "") !== state.radarStage) return false;
+    }
+
+    const normalizedQuery = normalizeText(state.radarQuery);
+    if (normalizedQuery) {
+      const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+      const haystack = item._searchIndex;
+      for (const term of terms) {
+        if (!haystack.includes(term)) return false;
+      }
+    }
+
+    return true;
+  }
+
+  function updateRadarStageCounts() {
+    const counts = {
+      TODOS: 0,
+      "Banca definida": 0,
+      "Comissão formada": 0,
+      Autorizado: 0,
+      Previsto: 0,
+      "Rumor / Em estudo": 0,
+    };
+
+    for (const item of state.radarAll) {
+      if (!matchesRadarFilters(item, { ignoreStage: true })) continue;
+      counts.TODOS++;
+      const stage = item.estagio || "Previsto";
+      if (Object.prototype.hasOwnProperty.call(counts, stage)) {
+        counts[stage]++;
+      }
+    }
+
+    dom.radarStageChips.querySelectorAll("[data-count-stage]").forEach((el) => {
+      const key = el.getAttribute("data-count-stage");
+      el.textContent = `[${counts[key] ?? 0}]`;
+    });
+  }
+
+  function applyRadarFilters({ resetPagination = true } = {}) {
+    if (resetPagination) {
+      state.radarVisibleCount = PAGE_SIZE;
+    }
+
+    updateRadarStageCounts();
+
+    const matched = state.radarAll
+      .filter((item) => matchesRadarFilters(item))
+      .sort((a, b) => b._pubMs - a._pubMs);
+
+    state.radarFiltered = matched;
+    dom.tabCountRadar.textContent = String(state.radarAll.length);
+    syncRadarControlsToState();
+    syncFiltersToUrl();
+    renderRadarSummary();
+    renderMastheadStats();
+    renderRadarActivePills();
+    renderRadarList();
+  }
+
+  function syncRadarControlsToState() {
+    dom.radarSearchInput.value = state.radarQuery;
+    dom.radarClearSearchBtn.classList.toggle(
+      "hidden",
+      !state.radarQuery.trim()
+    );
+    dom.radarFilterUf.value = state.radarUf;
+
+    dom.radarStageChips.querySelectorAll(".type-tab").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-stage") === state.radarStage;
+      btn.classList.toggle("active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    const hasActive =
+      state.radarUf !== "TODOS" ||
+      state.radarStage !== "TODOS" ||
+      Boolean(state.radarQuery.trim());
+    dom.radarBtnReset.classList.toggle("hidden", !hasActive);
+  }
+
+  function renderRadarSummary() {
+    const totalAll = state.radarAll.length;
+    const totalFiltered = state.radarFiltered.length;
+
+    if (totalFiltered === 0) {
+      dom.radarResultsSummary.textContent = "0 sinais encontrados no radar";
+    } else if (totalFiltered === totalAll) {
+      dom.radarResultsSummary.textContent =
+        totalFiltered === 1
+          ? "1 sinal pré-edital acompanhado"
+          : `${totalFiltered} sinais pré-edital acompanhados`;
+    } else {
+      dom.radarResultsSummary.textContent = `Exibindo ${totalFiltered} de ${totalAll} sinais no radar`;
+    }
+  }
+
+  function renderRadarActivePills() {
+    const pills = [];
+
+    if (state.radarUf !== "TODOS") {
+      const label =
+        state.radarUf === "NACIONAL"
+          ? "UF: NACIONAL"
+          : state.radarUf === "INDEFINIDA"
+          ? "ABRANGÊNCIA INDEFINIDA"
+          : `UF: ${state.radarUf}`;
+      pills.push({ key: "uf", label });
+    }
+    if (state.radarStage !== "TODOS") {
+      pills.push({ key: "stage", label: state.radarStage });
+    }
+    if (state.radarQuery.trim()) {
+      pills.push({ key: "query", label: `"${state.radarQuery.trim()}"` });
+    }
+
+    dom.radarActivePills.innerHTML = pills
+      .map(
+        (pill) => `
+        <button
+          type="button"
+          data-remove-radar-filter="${pill.key}"
+          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] border border-royal/40 dark:border-royal-light/40 bg-white dark:bg-graphite-card font-mono text-[10px] uppercase tracking-[0.06em] text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg transition-colors cursor-pointer"
+          title="Remover filtro"
+        >
+          <span>${escapeHtml(pill.label)}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      `
+      )
+      .join("");
+  }
+
+  function buildRadarCardHtml(item) {
+    const estagio = item.estagio || "Previsto";
+    const stageClass = RADAR_STAGE_CLASSES[estagio] || "stage-previsto";
+    const { ufCode, place } = formatLocationParts(item);
+
+    const orgao = (item.orgao || "").trim() || (item.fonte || "Fonte pública");
+    const fonte = (item.fonte || "").trim();
+    const showSeparateFonte =
+      fonte && normalizeText(fonte) !== normalizeText(orgao);
+
+    const janela = (item.janela_estimada || "Sem data definida").trim();
+    const dateFormatted = formatDateShort(item.data_publicacao);
+    const relativeLabel = formatRelativeTime(item.data_publicacao);
+    const url = safeUrl(item.link);
+
+    const resumoHtml = item.resumo
+      ? `<p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted leading-relaxed">${escapeHtml(
+          item.resumo
+        )}</p>`
+      : "";
+
+    return `
+      <article class="job-card group">
+        <div>
+          <!-- Linha de catálogo: UF / Cidade à esquerda e Estágio em destaque sóbrio à direita -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-hairline dark:border-graphite-border">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
+              <span class="font-semibold text-royal dark:text-royal-light">${escapeHtml(ufCode)}</span>
+              ${
+                place
+                  ? `<span class="text-rule dark:text-graphite-border" aria-hidden="true">/</span>
+                     <span class="text-ink dark:text-graphite-ink font-medium">${escapeHtml(place)}</span>`
+                  : ""
+              }
+            </div>
+
+            <span class="stage-tag ${stageClass}">${escapeHtml(estagio)}</span>
+          </div>
+
+          <!-- Título editorial -->
+          <h2 class="font-serif text-[1.2rem] sm:text-[1.28rem] font-medium leading-[1.3] tracking-[-0.01em] text-ink dark:text-graphite-ink">
+            <a
+              href="${escapeHtml(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-royal dark:hover:text-royal-light hover:underline decoration-1 underline-offset-4 transition-colors"
+            >
+              ${escapeHtml(item.titulo)}
+            </a>
+          </h2>
+
+          <!-- Órgão / Fonte -->
+          <p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted leading-snug">
+            <strong class="font-medium text-ink dark:text-graphite-ink">${escapeHtml(orgao)}</strong>${
+              showSeparateFonte
+                ? ` <span class="text-rule dark:text-graphite-border mx-1">·</span> <span>${escapeHtml(fonte)}</span>`
+                : ""
+            }
+          </p>
+
+          ${resumoHtml}
+
+          <!-- Janela estimada em monoespaçada -->
+          <div class="mt-3 pt-2.5 border-t border-hairline/70 dark:border-graphite-border/70 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
+            <span class="text-muted dark:text-graphite-muted">Janela estimada:</span>
+            <span class="font-semibold text-ink dark:text-graphite-ink">${escapeHtml(janela)}</span>
+          </div>
+        </div>
+
+        <!-- Rodapé seco: data da notícia + copiar link + botão "Ler na fonte →" -->
+        <div class="mt-3.5 pt-3 border-t border-hairline dark:border-graphite-border flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted dark:text-graphite-muted">
+            <time datetime="${escapeHtml(item.data_publicacao || "")}">
+              ${escapeHtml(dateFormatted)}${
+                relativeLabel ? ` · ${escapeHtml(relativeLabel)}` : ""
+              }
+            </time>
+
+            <span class="text-rule dark:text-graphite-border" aria-hidden="true">|</span>
+
+            <button
+              type="button"
+              data-radar-action="share"
+              data-id="${escapeHtml(item.id)}"
+              class="hover:text-royal dark:hover:text-royal-light transition-colors cursor-pointer"
+              aria-label="Copiar link da matéria"
+            >
+              Link
+            </button>
+          </div>
+
+          <a
+            href="${escapeHtml(url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[13.5px] font-semibold text-royal dark:text-royal-light hover:text-royal-hover hover:underline decoration-1 underline-offset-4 transition-colors shrink-0"
+          >
+            <span>Ler na fonte</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderRadarList() {
+    const total = state.radarFiltered.length;
+
+    dom.radarLoadingState.classList.add("hidden");
+    dom.radarErrorState.classList.add("hidden");
+
+    if (total === 0) {
+      dom.radarGrid.innerHTML = "";
+      dom.radarEmptyState.classList.remove("hidden");
+      dom.radarLoadMoreWrapper.classList.add("hidden");
+      return;
+    }
+
+    dom.radarEmptyState.classList.add("hidden");
+
+    const slice = state.radarFiltered.slice(0, state.radarVisibleCount);
+    dom.radarGrid.innerHTML = slice.map((item) => buildRadarCardHtml(item)).join("");
+
+    const remaining = total - slice.length;
+    if (remaining > 0) {
+      dom.radarLoadMoreWrapper.classList.remove("hidden");
+      dom.radarLoadMoreRemaining.textContent = `(${remaining} restante${
+        remaining > 1 ? "s" : ""
+      })`;
+    } else {
+      dom.radarLoadMoreWrapper.classList.add("hidden");
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /* Carregamento de dados (data/vagas.json e data/futuras.json)                */
   /* -------------------------------------------------------------------------- */
 
   async function loadJobsData() {
@@ -836,8 +1281,66 @@
       dom.errorMessage.textContent = isFileProtocol
         ? "Você abriu o arquivo diretamente pelo navegador (file://), o que bloqueia a leitura de data/vagas.json por segurança. Abra com um servidor local (ex: python -m http.server) ou hospede no GitHub Pages."
         : `Não foi possível ler data/vagas.json (${err.message}). Execute o script scraper/atualizar_vagas.py e recarregue a página.`;
-      dom.statLastUpdated.textContent = "INDISPONÍVEL";
+      dom.tabCountAbertas.textContent = "0";
+      if (state.activeTab === "abertas") {
+        dom.statLastUpdated.textContent = "INDISPONÍVEL";
+      }
       dom.resultsSummary.textContent = "Erro ao carregar mural";
+    }
+  }
+
+  async function loadRadarData() {
+    dom.radarLoadingState.classList.remove("hidden");
+    dom.radarErrorState.classList.add("hidden");
+    dom.radarEmptyState.classList.add("hidden");
+    dom.radarGrid.innerHTML = "";
+
+    try {
+      const response = await fetch(`${RADAR_DATA_URL}?v=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ao carregar ${RADAR_DATA_URL}`);
+      }
+      const payload = await response.json();
+      const rawItems = Array.isArray(payload.futuras) ? payload.futuras : [];
+
+      state.radarLastUpdated = payload.atualizado_em || null;
+      state.radarLoaded = true;
+      state.radarAll = rawItems.map((item) => {
+        const pubDate = parseDateSafe(item.data_publicacao);
+        const ufUpper = normalizeRadarUfKey(item.uf);
+        const stateName = getStateNameByUf(ufUpper);
+        return {
+          ...item,
+          _pubMs: pubDate ? pubDate.getTime() : 0,
+          _searchIndex: normalizeText(
+            [
+              item.titulo,
+              item.orgao,
+              item.fonte,
+              item.uf,
+              stateName,
+              item.cidade,
+              item.estagio,
+              item.janela_estimada,
+              item.resumo,
+            ].join(" ")
+          ),
+        };
+      });
+
+      populateRadarUfSelect();
+      applyRadarFilters();
+    } catch (err) {
+      dom.radarLoadingState.classList.add("hidden");
+      dom.radarErrorState.classList.remove("hidden");
+      const isFileProtocol = window.location.protocol === "file:";
+      dom.radarErrorMessage.textContent = isFileProtocol
+        ? "Você abriu o arquivo diretamente pelo navegador (file://), o que bloqueia a leitura de data/futuras.json. Abra com um servidor local (ex: python -m http.server) ou hospede no GitHub Pages."
+        : `Não foi possível ler data/futuras.json (${err.message}). Execute o script scraper/atualizar_futuras.py e recarregue a página.`;
+      dom.tabCountRadar.textContent = "0";
+      dom.radarResultsSummary.textContent = "Erro ao carregar radar";
     }
   }
 
@@ -857,6 +1360,13 @@
     applyFilters();
   }
 
+  function resetRadarFilters() {
+    state.radarUf = "TODOS";
+    state.radarStage = "TODOS";
+    state.radarQuery = "";
+    applyRadarFilters();
+  }
+
   function handleSaveJob(jobId) {
     if (state.savedIds.has(jobId)) {
       state.savedIds.delete(jobId);
@@ -869,14 +1379,13 @@
     applyFilters({ resetPagination: false });
   }
 
-  async function handleShareJob(jobId) {
-    const job = state.allJobs.find((item) => item.id === jobId);
-    if (!job) return;
+  async function shareOrCopyItem(item) {
+    if (!item) return;
 
     const shareData = {
-      title: `PsicoVagas BR — ${job.titulo}`,
-      text: `${job.titulo} — ${formatLocationPlain(job)}`,
-      url: job.link,
+      title: `PsicoVagas BR — ${item.titulo}`,
+      text: `${item.titulo} — ${formatLocationPlain(item)}`,
+      url: item.link,
     };
 
     if (navigator.share) {
@@ -887,26 +1396,37 @@
     }
 
     try {
-      await navigator.clipboard.writeText(`${job.titulo}\n${job.link}`);
+      await navigator.clipboard.writeText(`${item.titulo}\n${item.link}`);
       showToast("Link copiado");
     } catch (_) {
-      showToast("Abra o edital para copiar o endereço");
+      showToast("Abra a fonte para copiar o endereço");
     }
   }
 
   function bindEvents() {
     dom.themeToggle.addEventListener("click", toggleTheme);
 
+    // Alternância entre as duas abas principais
+    dom.tabBtnAbertas.addEventListener("click", () => switchMainTab("abertas"));
+    dom.tabBtnRadar.addEventListener("click", () => switchMainTab("radar"));
+
     dom.btnToggleSaved.addEventListener("click", () => {
+      if (state.activeTab !== "abertas") {
+        switchMainTab("abertas");
+      }
       state.onlySaved = !state.onlySaved;
       applyFilters();
     });
 
     dom.statNewBtn.addEventListener("click", () => {
+      if (state.activeTab !== "abertas") {
+        switchMainTab("abertas");
+      }
       state.onlyNew = !state.onlyNew;
       applyFilters();
     });
 
+    /* --- Eventos Vagas Abertas --- */
     let searchTimer = null;
     dom.searchInput.addEventListener("input", (event) => {
       const val = event.target.value;
@@ -996,7 +1516,10 @@
       const id = btn.getAttribute("data-id");
       if (!id) return;
       if (action === "save") handleSaveJob(id);
-      if (action === "share") handleShareJob(id);
+      if (action === "share") {
+        const job = state.allJobs.find((item) => item.id === id);
+        shareOrCopyItem(job);
+      }
     });
 
     dom.btnLoadMore.addEventListener("click", () => {
@@ -1004,6 +1527,67 @@
       renderJobsList(Date.now());
     });
 
+    /* --- Eventos Radar (Previstos / Possíveis) --- */
+    let radarSearchTimer = null;
+    dom.radarSearchInput.addEventListener("input", (event) => {
+      const val = event.target.value;
+      dom.radarClearSearchBtn.classList.toggle("hidden", !val.trim());
+      clearTimeout(radarSearchTimer);
+      radarSearchTimer = setTimeout(() => {
+        state.radarQuery = val;
+        applyRadarFilters();
+      }, 160);
+    });
+
+    dom.radarClearSearchBtn.addEventListener("click", () => {
+      state.radarQuery = "";
+      dom.radarSearchInput.value = "";
+      dom.radarSearchInput.focus();
+      applyRadarFilters();
+    });
+
+    dom.radarFilterUf.addEventListener("change", (event) => {
+      state.radarUf = event.target.value;
+      applyRadarFilters();
+    });
+
+    dom.radarStageChips.addEventListener("click", (event) => {
+      const btn = event.target.closest(".type-tab");
+      if (!btn) return;
+      state.radarStage = btn.getAttribute("data-stage") || "TODOS";
+      applyRadarFilters();
+    });
+
+    dom.radarBtnReset.addEventListener("click", resetRadarFilters);
+    dom.radarBtnEmptyReset.addEventListener("click", resetRadarFilters);
+    dom.radarBtnRetry.addEventListener("click", loadRadarData);
+
+    dom.radarActivePills.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-remove-radar-filter]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-remove-radar-filter");
+      if (key === "uf") state.radarUf = "TODOS";
+      else if (key === "stage") state.radarStage = "TODOS";
+      else if (key === "query") state.radarQuery = "";
+      applyRadarFilters();
+    });
+
+    dom.radarGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-radar-action]");
+      if (!btn) return;
+      if (btn.getAttribute("data-radar-action") === "share") {
+        const id = btn.getAttribute("data-id");
+        const item = state.radarAll.find((x) => x.id === id);
+        shareOrCopyItem(item);
+      }
+    });
+
+    dom.radarBtnLoadMore.addEventListener("click", () => {
+      state.radarVisibleCount += PAGE_SIZE;
+      renderRadarList();
+    });
+
+    /* --- Voltar ao topo --- */
     window.addEventListener(
       "scroll",
       () => {
@@ -1025,6 +1609,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     readFiltersFromUrl();
     bindEvents();
+    switchMainTab(state.activeTab);
     loadJobsData();
+    loadRadarData();
   });
 })();

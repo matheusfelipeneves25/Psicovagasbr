@@ -6,7 +6,7 @@
   <title>PsicoVagas BR — Mural de Editais e Vagas de Psicologia</title>
   <meta
     name="description"
-    content="Mural diário de concursos públicos, processos seletivos, residências e vagas de Psicologia em todo o Brasil."
+    content="Mural diário de concursos públicos, processos seletivos, vagas abertas e radar de editais previstos de Psicologia em todo o Brasil."
   />
   <meta name="theme-color" content="#F6F4EF" />
 
@@ -95,7 +95,7 @@
           type="button"
           class="inline-flex items-center gap-1.5 hover:text-royal dark:hover:text-royal-light transition-colors cursor-pointer"
           aria-pressed="false"
-          title="Filtrar vagas salvas"
+          title="Filtrar vagas abertas salvas"
         >
           <span>Salvas</span>
           <span
@@ -148,7 +148,7 @@
             <span id="stat-total-all" class="text-muted dark:text-graphite-muted"></span>
             <span id="stat-total-label"> vagas encontradas</span>
           </span>
-          <span class="text-rule dark:text-graphite-border" aria-hidden="true">/</span>
+          <span id="stat-new-divider" class="text-rule dark:text-graphite-border" aria-hidden="true">/</span>
           <button
             id="stat-new-btn"
             type="button"
@@ -161,238 +161,455 @@
         </div>
       </div>
     </div>
+
+    <!-- Navegação principal de cadernos / abas -->
+    <nav
+      aria-label="Seções do mural"
+      class="flex flex-wrap items-stretch border-b border-rule dark:border-graphite-border"
+      role="tablist"
+    >
+      <button
+        id="tab-btn-abertas"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-abertas"
+        data-main-tab="abertas"
+        class="section-tab active"
+      >
+        <span>Vagas Abertas</span>
+        <span id="tab-count-abertas" class="section-tab-count">—</span>
+      </button>
+
+      <button
+        id="tab-btn-radar"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-radar"
+        data-main-tab="radar"
+        class="section-tab"
+      >
+        <span>Radar (Previstos / Possíveis)</span>
+        <span id="tab-count-radar" class="section-tab-count">—</span>
+      </button>
+    </nav>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16">
-    <!-- Faixa de Filtros compacta e integrada ao papel -->
-    <section
-      aria-label="Filtros de vagas"
-      class="border border-rule dark:border-graphite-border bg-surface dark:bg-graphite-surface rounded-sm mb-6"
-    >
-      <!-- Linha 1: Busca, Estado (UF), Cidade dinâmica e Ordenação -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-px bg-rule dark:bg-graphite-border">
-        <!-- Palavra-chave -->
-        <div class="lg:col-span-5 bg-white dark:bg-graphite-card relative flex items-center">
-          <label for="search-input" class="sr-only">Buscar por palavra-chave</label>
-          <span class="pl-3.5 pr-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted select-none shrink-0">
-            Busca
-          </span>
-          <input
-            id="search-input"
-            type="search"
-            autocomplete="off"
-            placeholder='prefeitura, bombeiro, hospital, esporte, Cruz das Almas...'
-            class="w-full py-3 pr-9 bg-transparent text-sm text-ink dark:text-graphite-ink placeholder:text-muted/70 dark:placeholder:text-graphite-muted/70 focus:outline-none"
-          />
-          <button
-            id="clear-search-btn"
-            type="button"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-xs text-muted hover:text-ink dark:hover:text-graphite-ink"
-            aria-label="Limpar busca"
-          >
-            ×
-          </button>
+    <!-- ====================================================================== -->
+    <!-- ABA 1: VAGAS ABERTAS                                                   -->
+    <!-- ====================================================================== -->
+    <div id="panel-abertas" role="tabpanel" aria-labelledby="tab-btn-abertas">
+      <!-- Faixa de Filtros compacta e integrada ao papel -->
+      <section
+        aria-label="Filtros de vagas abertas"
+        class="border border-rule dark:border-graphite-border bg-surface dark:bg-graphite-surface rounded-sm mb-6"
+      >
+        <!-- Linha 1: Busca, Estado (UF), Cidade dinâmica e Ordenação -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-px bg-rule dark:bg-graphite-border">
+          <!-- Palavra-chave -->
+          <div class="lg:col-span-5 bg-white dark:bg-graphite-card relative flex items-center">
+            <label for="search-input" class="sr-only">Buscar por palavra-chave</label>
+            <span class="pl-3.5 pr-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted select-none shrink-0">
+              Busca
+            </span>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder='prefeitura, bombeiro, hospital, esporte, Cruz das Almas...'
+              class="w-full py-3 pr-9 bg-transparent text-sm text-ink dark:text-graphite-ink placeholder:text-muted/70 dark:placeholder:text-graphite-muted/70 focus:outline-none"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-xs text-muted hover:text-ink dark:hover:text-graphite-ink"
+              aria-label="Limpar busca"
+            >
+              ×
+            </button>
+          </div>
+
+          <!-- Estado (UF) -->
+          <div class="lg:col-span-3 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="filter-uf"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              UF
+            </label>
+            <select
+              id="filter-uf"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
+            >
+              <option value="TODOS">Todos os estados</option>
+            </select>
+          </div>
+
+          <!-- Cidade (select dinâmico conforme UF) -->
+          <div class="lg:col-span-2 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="filter-cidade"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              Cidade
+            </label>
+            <select
+              id="filter-cidade"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+            >
+              <option value="TODAS">Todas</option>
+            </select>
+          </div>
+
+          <!-- Ordenação -->
+          <div class="lg:col-span-2 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="filter-sort"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              Ordem
+            </label>
+            <select
+              id="filter-sort"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
+            >
+              <option value="recentes">Mais recentes</option>
+              <option value="antigas">Mais antigas</option>
+              <option value="uf">Estado (A–Z)</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Estado (UF) -->
-        <div class="lg:col-span-3 bg-white dark:bg-graphite-card flex items-center px-3.5">
-          <label
-            for="filter-uf"
-            class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+        <!-- Linha 2: Abas de Tipo + Somente Novas + Limpar -->
+        <div class="border-t border-rule dark:border-graphite-border px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            id="type-chips"
+            class="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filtrar por tipo de vaga"
           >
-            UF
-          </label>
-          <select
-            id="filter-uf"
-            class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
-          >
-            <option value="TODOS">Todos os estados</option>
-          </select>
+            <button type="button" data-type="TODOS" class="type-tab active">
+              Todos <span class="tab-count" data-count-type="TODOS">0</span>
+            </button>
+            <button type="button" data-type="Concurso" class="type-tab">
+              Concurso <span class="tab-count" data-count-type="Concurso">0</span>
+            </button>
+            <button type="button" data-type="Processo Seletivo" class="type-tab">
+              Processo Seletivo <span class="tab-count" data-count-type="Processo Seletivo">0</span>
+            </button>
+            <button type="button" data-type="CLT/PJ" class="type-tab">
+              CLT/PJ <span class="tab-count" data-count-type="CLT/PJ">0</span>
+            </button>
+            <button type="button" data-type="Residência/Estágio" class="type-tab">
+              Residência/Estágio <span class="tab-count" data-count-type="Residência/Estágio">0</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline dark:border-graphite-border">
+            <label class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink dark:text-graphite-ink cursor-pointer select-none">
+              <input
+                id="filter-only-new"
+                type="checkbox"
+                class="editorial-checkbox"
+              />
+              <span>Apenas novas (48h)</span>
+            </label>
+
+            <button
+              id="btn-reset-filters"
+              type="button"
+              class="hidden font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-royal dark:text-royal-light hover:underline cursor-pointer"
+            >
+              Limpar filtros
+            </button>
+          </div>
         </div>
 
-        <!-- Cidade (select dinâmico conforme UF) -->
-        <div class="lg:col-span-2 bg-white dark:bg-graphite-card flex items-center px-3.5">
-          <label
-            for="filter-cidade"
-            class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
-          >
-            Cidade
-          </label>
-          <select
-            id="filter-cidade"
-            class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
-          >
-            <option value="TODAS">Todas</option>
-          </select>
+        <!-- Linha 3: Sugestões editoriais discretas -->
+        <div
+          class="border-t border-hairline dark:border-graphite-border px-3.5 py-2 flex items-center gap-x-3 gap-y-1 overflow-x-auto no-scrollbar font-mono text-[11px] text-muted dark:text-graphite-muted"
+          aria-label="Atalhos de busca"
+        >
+          <span class="uppercase tracking-[0.07em] shrink-0">Índices:</span>
+          <button type="button" data-quick-term="prefeitura" class="quick-link">prefeitura</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="hospital" class="quick-link">hospital</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="saúde" class="quick-link">saúde</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="bombeiro" class="quick-link">bombeiro</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="esporte" class="quick-link">esporte</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="Bahia" class="quick-link">Bahia</button>
+          <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
+          <button type="button" data-quick-term="Cruz das Almas" class="quick-link">Cruz das Almas</button>
         </div>
+      </section>
 
-        <!-- Ordenação -->
-        <div class="lg:col-span-2 bg-white dark:bg-graphite-card flex items-center px-3.5">
-          <label
-            for="filter-sort"
-            class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
-          >
-            Ordem
-          </label>
-          <select
-            id="filter-sort"
-            class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
-          >
-            <option value="recentes">Mais recentes</option>
-            <option value="antigas">Mais antigas</option>
-            <option value="uf">Estado (A–Z)</option>
-          </select>
-        </div>
+      <!-- Barra de status da listagem + filtros ativos -->
+      <div id="results-toolbar" class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rule dark:border-graphite-border">
+        <p id="results-summary" class="font-mono text-xs uppercase tracking-[0.06em] text-muted dark:text-graphite-muted">
+          Carregando mural...
+        </p>
+        <div id="active-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <!-- Linha 2: Abas de Tipo + Somente Novas + Limpar -->
-      <div class="border-t border-rule dark:border-graphite-border px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div
-          id="type-chips"
-          class="flex flex-wrap items-center gap-1.5"
-          role="group"
-          aria-label="Filtrar por tipo de vaga"
+      <!-- Estado de carregamento (esqueleto plano de papel) -->
+      <section id="loading-state" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Carregando vagas">
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+      </section>
+
+      <!-- Estado de erro -->
+      <section
+        id="error-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-6 sm:p-8 text-center"
+        role="alert"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9A3412] dark:text-[#FCA5A5] mb-2">
+          Falha na leitura dos dados
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Não foi possível carregar o mural de vagas
+        </h2>
+        <p id="error-message" class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-lg mx-auto leading-relaxed">
+          Verifique se o arquivo <code>data/vagas.json</code> existe e tente novamente.
+        </p>
+        <button
+          id="btn-retry-load"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-ink dark:border-graphite-ink bg-ink dark:bg-graphite-ink text-paper dark:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] hover:bg-royal hover:border-royal dark:hover:bg-royal-light dark:hover:border-royal-light transition-colors cursor-pointer"
         >
-          <button type="button" data-type="TODOS" class="type-tab active">
-            Todos <span class="tab-count" data-count-type="TODOS">0</span>
-          </button>
-          <button type="button" data-type="Concurso" class="type-tab">
-            Concurso <span class="tab-count" data-count-type="Concurso">0</span>
-          </button>
-          <button type="button" data-type="Processo Seletivo" class="type-tab">
-            Processo Seletivo <span class="tab-count" data-count-type="Processo Seletivo">0</span>
-          </button>
-          <button type="button" data-type="CLT/PJ" class="type-tab">
-            CLT/PJ <span class="tab-count" data-count-type="CLT/PJ">0</span>
-          </button>
-          <button type="button" data-type="Residência/Estágio" class="type-tab">
-            Residência/Estágio <span class="tab-count" data-count-type="Residência/Estágio">0</span>
-          </button>
+          Tentar novamente
+        </button>
+      </section>
+
+      <!-- Estado vazio -->
+      <section
+        id="empty-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-8 sm:p-10 text-center"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted dark:text-graphite-muted mb-2">
+          Nenhum registro correspondente
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Nenhuma vaga encontrada com esses filtros
+        </h2>
+        <p class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-md mx-auto">
+          Tente selecionar "Todos os estados", limpar a cidade ou buscar por um termo mais abrangente.
+        </p>
+        <button
+          id="btn-empty-reset"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-royal dark:border-royal-light text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer"
+        >
+          Limpar todos os filtros
+        </button>
+      </section>
+
+      <!-- Grade editorial de vagas abertas -->
+      <section
+        id="jobs-grid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        aria-live="polite"
+        aria-label="Lista de vagas abertas de Psicologia"
+      ></section>
+
+      <!-- Paginação / Carregar mais -->
+      <div id="load-more-wrapper" class="hidden mt-8 text-center">
+        <button
+          id="btn-load-more"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 border border-ink dark:border-graphite-ink bg-white dark:bg-graphite-card text-ink dark:text-graphite-ink hover:border-royal hover:text-royal dark:hover:border-royal-light dark:hover:text-royal-light font-mono text-xs uppercase tracking-[0.07em] font-semibold transition-colors cursor-pointer rounded-sm"
+        >
+          <span>Carregar mais editais</span>
+          <span id="load-more-remaining" class="text-muted dark:text-graphite-muted font-normal"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- ABA 2: RADAR (PREVISTOS / POSSÍVEIS)                                   -->
+    <!-- ====================================================================== -->
+    <div id="panel-radar" class="hidden" role="tabpanel" aria-labelledby="tab-btn-radar">
+      <!-- Nota editorial discreta explicando o propósito do Radar -->
+      <div class="border border-rule dark:border-graphite-border border-l-2 border-l-royal dark:border-l-royal-light bg-surface dark:bg-graphite-surface rounded-sm px-4 py-3 mb-5">
+        <p class="text-[13.5px] sm:text-sm text-muted dark:text-graphite-muted leading-relaxed">
+          <strong class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink dark:text-graphite-ink mr-2">Nota do Radar:</strong>
+          Notícias e sinais de editais que podem abrir nos próximos meses. Não são inscrições abertas — clique na fonte para ler e acompanhar.
+        </p>
+      </div>
+
+      <!-- Faixa de Filtros do Radar (UF, Estágio e Busca por palavra-chave) -->
+      <section
+        aria-label="Filtros do Radar de previstos"
+        class="border border-rule dark:border-graphite-border bg-surface dark:bg-graphite-surface rounded-sm mb-6"
+      >
+        <!-- Linha 1: Busca e UF -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-px bg-rule dark:bg-graphite-border">
+          <div class="sm:col-span-8 bg-white dark:bg-graphite-card relative flex items-center">
+            <label for="radar-search-input" class="sr-only">Buscar no Radar por palavra-chave</label>
+            <span class="pl-3.5 pr-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted select-none shrink-0">
+              Busca
+            </span>
+            <input
+              id="radar-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder='órgão, banca, tribunal, bombeiro, prefeitura, Bahia...'
+              class="w-full py-3 pr-9 bg-transparent text-sm text-ink dark:text-graphite-ink placeholder:text-muted/70 dark:placeholder:text-graphite-muted/70 focus:outline-none"
+            />
+            <button
+              id="radar-clear-search-btn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-xs text-muted hover:text-ink dark:hover:text-graphite-ink"
+              aria-label="Limpar busca do Radar"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="sm:col-span-4 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="radar-filter-uf"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              UF
+            </label>
+            <select
+              id="radar-filter-uf"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
+            >
+              <option value="TODOS">Todos os estados</option>
+            </select>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline dark:border-graphite-border">
-          <label class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink dark:text-graphite-ink cursor-pointer select-none">
-            <input
-              id="filter-only-new"
-              type="checkbox"
-              class="editorial-checkbox"
-            />
-            <span>Apenas novas (48h)</span>
-          </label>
+        <!-- Linha 2: Estágio pré-edital + Limpar filtros -->
+        <div class="border-t border-rule dark:border-graphite-border px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            id="radar-stage-chips"
+            class="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filtrar por estágio"
+          >
+            <button type="button" data-stage="TODOS" class="type-tab active">
+              Todos <span class="tab-count" data-count-stage="TODOS">0</span>
+            </button>
+            <button type="button" data-stage="Banca definida" class="type-tab">
+              Banca definida <span class="tab-count" data-count-stage="Banca definida">0</span>
+            </button>
+            <button type="button" data-stage="Comissão formada" class="type-tab">
+              Comissão formada <span class="tab-count" data-count-stage="Comissão formada">0</span>
+            </button>
+            <button type="button" data-stage="Autorizado" class="type-tab">
+              Autorizado <span class="tab-count" data-count-stage="Autorizado">0</span>
+            </button>
+            <button type="button" data-stage="Previsto" class="type-tab">
+              Previsto <span class="tab-count" data-count-stage="Previsto">0</span>
+            </button>
+            <button type="button" data-stage="Rumor / Em estudo" class="type-tab">
+              Rumor / Em estudo <span class="tab-count" data-count-stage="Rumor / Em estudo">0</span>
+            </button>
+          </div>
 
           <button
-            id="btn-reset-filters"
+            id="radar-btn-reset"
             type="button"
-            class="hidden font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-royal dark:text-royal-light hover:underline cursor-pointer"
+            class="hidden font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-royal dark:text-royal-light hover:underline cursor-pointer shrink-0 self-start lg:self-auto"
           >
             Limpar filtros
           </button>
         </div>
+      </section>
+
+      <!-- Barra de status do Radar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rule dark:border-graphite-border">
+        <p id="radar-results-summary" class="font-mono text-xs uppercase tracking-[0.06em] text-muted dark:text-graphite-muted">
+          Carregando radar...
+        </p>
+        <div id="radar-active-pills" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <!-- Linha 3: Sugestões editoriais discretas -->
-      <div
-        class="border-t border-hairline dark:border-graphite-border px-3.5 py-2 flex items-center gap-x-3 gap-y-1 overflow-x-auto no-scrollbar font-mono text-[11px] text-muted dark:text-graphite-muted"
-        aria-label="Atalhos de busca"
+      <!-- Carregamento do Radar -->
+      <section id="radar-loading-state" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Carregando radar">
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+      </section>
+
+      <!-- Erro do Radar -->
+      <section
+        id="radar-error-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-6 sm:p-8 text-center"
+        role="alert"
       >
-        <span class="uppercase tracking-[0.07em] shrink-0">Índices:</span>
-        <button type="button" data-quick-term="prefeitura" class="quick-link">prefeitura</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="hospital" class="quick-link">hospital</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="saúde" class="quick-link">saúde</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="bombeiro" class="quick-link">bombeiro</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="esporte" class="quick-link">esporte</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="Bahia" class="quick-link">Bahia</button>
-        <span class="text-rule dark:text-graphite-border" aria-hidden="true">·</span>
-        <button type="button" data-quick-term="Cruz das Almas" class="quick-link">Cruz das Almas</button>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9A3412] dark:text-[#FCA5A5] mb-2">
+          Falha na leitura do Radar
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Não foi possível carregar os sinais previstos
+        </h2>
+        <p id="radar-error-message" class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-lg mx-auto leading-relaxed">
+          Verifique se o arquivo <code>data/futuras.json</code> existe e tente novamente.
+        </p>
+        <button
+          id="radar-btn-retry"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-ink dark:border-graphite-ink bg-ink dark:bg-graphite-ink text-paper dark:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] hover:bg-royal hover:border-royal dark:hover:bg-royal-light dark:hover:border-royal-light transition-colors cursor-pointer"
+        >
+          Tentar novamente
+        </button>
+      </section>
+
+      <!-- Vazio do Radar -->
+      <section
+        id="radar-empty-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-8 sm:p-10 text-center"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted dark:text-graphite-muted mb-2">
+          Nenhum sinal correspondente
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Nenhuma movimentação encontrada com esses filtros
+        </h2>
+        <p class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-md mx-auto">
+          Experimente selecionar "Todos os estados", limpar o estágio ou alterar a palavra-chave.
+        </p>
+        <button
+          id="radar-btn-empty-reset"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-royal dark:border-royal-light text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer"
+        >
+          Limpar filtros do Radar
+        </button>
+      </section>
+
+      <!-- Grade editorial do Radar -->
+      <section
+        id="radar-grid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        aria-live="polite"
+        aria-label="Lista de editais previstos e possíveis"
+      ></section>
+
+      <!-- Carregar mais no Radar -->
+      <div id="radar-load-more-wrapper" class="hidden mt-8 text-center">
+        <button
+          id="radar-btn-load-more"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 border border-ink dark:border-graphite-ink bg-white dark:bg-graphite-card text-ink dark:text-graphite-ink hover:border-royal hover:text-royal dark:hover:border-royal-light dark:hover:text-royal-light font-mono text-xs uppercase tracking-[0.07em] font-semibold transition-colors cursor-pointer rounded-sm"
+        >
+          <span>Carregar mais registros</span>
+          <span id="radar-load-more-remaining" class="text-muted dark:text-graphite-muted font-normal"></span>
+        </button>
       </div>
-    </section>
-
-    <!-- Barra de status da listagem + filtros ativos -->
-    <div id="results-toolbar" class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rule dark:border-graphite-border">
-      <p id="results-summary" class="font-mono text-xs uppercase tracking-[0.06em] text-muted dark:text-graphite-muted">
-        Carregando mural...
-      </p>
-      <div id="active-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
-    </div>
-
-    <!-- Estado de carregamento (esqueleto plano de papel) -->
-    <section id="loading-state" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Carregando vagas">
-      <div class="skeleton-editorial"></div>
-      <div class="skeleton-editorial"></div>
-      <div class="skeleton-editorial"></div>
-      <div class="skeleton-editorial"></div>
-    </section>
-
-    <!-- Estado de erro -->
-    <section
-      id="error-state"
-      class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-6 sm:p-8 text-center"
-      role="alert"
-    >
-      <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9A3412] dark:text-[#FCA5A5] mb-2">
-        Falha na leitura dos dados
-      </p>
-      <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
-        Não foi possível carregar o mural de vagas
-      </h2>
-      <p id="error-message" class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-lg mx-auto leading-relaxed">
-        Verifique se o arquivo <code>data/vagas.json</code> existe e tente novamente.
-      </p>
-      <button
-        id="btn-retry-load"
-        type="button"
-        class="mt-5 inline-flex items-center px-4 py-2 border border-ink dark:border-graphite-ink bg-ink dark:bg-graphite-ink text-paper dark:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] hover:bg-royal hover:border-royal dark:hover:bg-royal-light dark:hover:border-royal-light transition-colors cursor-pointer"
-      >
-        Tentar novamente
-      </button>
-    </section>
-
-    <!-- Estado vazio -->
-    <section
-      id="empty-state"
-      class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-8 sm:p-10 text-center"
-    >
-      <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted dark:text-graphite-muted mb-2">
-        Nenhum registro correspondente
-      </p>
-      <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
-        Nenhuma vaga encontrada com esses filtros
-      </h2>
-      <p class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-md mx-auto">
-        Tente selecionar "Todos os estados", limpar a cidade ou buscar por um termo mais abrangente.
-      </p>
-      <button
-        id="btn-empty-reset"
-        type="button"
-        class="mt-5 inline-flex items-center px-4 py-2 border border-royal dark:border-royal-light text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer"
-      >
-        Limpar todos os filtros
-      </button>
-    </section>
-
-    <!-- Grade editorial de vagas (1 a 2 colunas, borda fina, zero sombra difusa) -->
-    <section
-      id="jobs-grid"
-      class="grid grid-cols-1 md:grid-cols-2 gap-4"
-      aria-live="polite"
-      aria-label="Lista de vagas de Psicologia"
-    ></section>
-
-    <!-- Paginação / Carregar mais -->
-    <div id="load-more-wrapper" class="hidden mt-8 text-center">
-      <button
-        id="btn-load-more"
-        type="button"
-        class="inline-flex items-center gap-2 px-5 py-2.5 border border-ink dark:border-graphite-ink bg-white dark:bg-graphite-card text-ink dark:text-graphite-ink hover:border-royal hover:text-royal dark:hover:border-royal-light dark:hover:text-royal-light font-mono text-xs uppercase tracking-[0.07em] font-semibold transition-colors cursor-pointer rounded-sm"
-      >
-        <span>Carregar mais editais</span>
-        <span id="load-more-remaining" class="text-muted dark:text-graphite-muted font-normal"></span>
-      </button>
     </div>
   </main>
 
@@ -409,7 +626,7 @@
         </span>
       </div>
       <p class="text-xs text-muted dark:text-graphite-muted max-w-md sm:text-right leading-relaxed">
-        As oportunidades são indexadas automaticamente de fontes públicas. Confirme prazos, requisitos e editais diretamente no órgão responsável.
+        As oportunidades e sinais pré-edital são indexados automaticamente de fontes públicas. Confirme prazos, requisitos e editais diretamente no órgão responsável.
       </p>
     </div>
   </footer>

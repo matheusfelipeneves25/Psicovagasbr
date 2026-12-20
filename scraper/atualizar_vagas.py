@@ -724,6 +724,14 @@ CITY_FORBIDDEN_TOKENS = {
     "cargos",
     "salario",
     "inscricoes",
+    "bombeiro",
+    "bombeiros",
+    "seduc",
+    "seds",
+    "smed",
+    "unificado",
+    "saude",
+    "educacao",
 }
 
 NATIONAL_INDICATORS = [
