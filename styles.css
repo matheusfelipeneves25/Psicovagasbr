@@ -1,0 +1,245 @@
+/* PsicoVagas BR — Estilos complementares ao Tailwind CSS */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Oculta barra de rolagem horizontal em trilhas de chips no mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Atalhos rápidos abaixo da barra de busca */
+.quick-term-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #475569;
+  transition: all 150ms ease;
+}
+
+.quick-term-btn:hover {
+  border-color: #14b8a6;
+  color: #0f766e;
+  background-color: #f0fdfa;
+}
+
+.dark .quick-term-btn {
+  border-color: #334155;
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark .quick-term-btn:hover {
+  border-color: #14b8a6;
+  color: #5eead4;
+  background-color: rgba(19, 78, 74, 0.35);
+}
+
+/* Chips de Tipo de Oportunidade */
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #334155;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.type-chip:hover {
+  border-color: #14b8a6;
+  color: #0f766e;
+}
+
+.dark .type-chip {
+  border-color: #334155;
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark .type-chip:hover {
+  border-color: #2dd4bf;
+  color: #5eead4;
+}
+
+.type-chip.active {
+  background-color: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+  box-shadow: 0 2px 8px -2px rgba(15, 118, 110, 0.45);
+}
+
+.dark .type-chip.active {
+  background-color: #0d9488;
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+.chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+.dark .chip-count {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.type-chip.active .chip-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Card de vaga */
+.job-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 1.25rem;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.job-card:hover {
+  transform: translateY(-2px);
+  border-color: #99f6e4;
+  box-shadow: 0 10px 24px -12px rgba(15, 118, 110, 0.22);
+}
+
+.dark .job-card {
+  border-color: #1e293b;
+  background-color: #0f172a;
+}
+
+.dark .job-card:hover {
+  border-color: #115e59;
+  box-shadow: 0 12px 26px -12px rgba(20, 184, 166, 0.22);
+}
+
+.job-card.is-new-card {
+  border-left: 3.5px solid #10b981;
+}
+
+.dark .job-card.is-new-card {
+  border-left: 3.5px solid #34d399;
+}
+
+/* Tag "Nova" para vagas nas últimas 48h */
+.badge-nova {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.dark .badge-nova {
+  background-color: rgba(6, 78, 59, 0.55);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.badge-nova-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background-color: #10b981;
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Skeleton de carregamento */
+.skeleton-card {
+  height: 13.5rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 25%,
+    #e2e8f0 50%,
+    #f1f5f9 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.dark .skeleton-card {
+  border-color: #1e293b;
+  background: linear-gradient(
+    90deg,
+    #0f172a 25%,
+    #1e293b 50%,
+    #0f172a 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Toast visível */
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .job-card,
+  .badge-nova-dot,
+  .skeleton-card {
+    animation: none;
+    transition: none;
+  }
+}
