@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2026-12-21T07:43:22-03:00",
-  "total_futuras": 45,
+  "atualizado_em": "2026-12-22T07:38:41-03:00",
+  "total_futuras": 46,
   "dias_retencao": 120,
   "feeds_consultados": 10,
   "feeds_com_sucesso": 10,
@@ -9,7 +9,7 @@
       "Banca definida": 8,
       "Comissão formada": 14,
       "Autorizado": 3,
-      "Previsto": 16,
+      "Previsto": 17,
       "Rumor / Em estudo": 4
     },
     "por_uf": {
@@ -20,7 +20,7 @@
       "ES": 1,
       "GO": 1,
       "MA": 4,
-      "MG": 5,
+      "MG": 6,
       "MS": 2,
       "Nacional": 4,
       "PA": 1,
@@ -60,6 +60,19 @@
       "data_publicacao": "2026-12-17T18:02:30-03:00",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBWTjVrcTRnSU1NcXB3VVYxSjVVVkxSSmZhZ1JrQjFnTmZfRXJwTWJLN095Q3ZkX1prUUJ5eWx1c1V2U1RuYTVzQmR5YVZwUVVJUThhUzd4NWtTaFBNZGlkdGxKWUVrTmlBOUFYUFJscVVWRHM?oc=5",
       "resumo": "Previsão de novo certame envolvendo SMED BH, divulgada por Monster Concursos. Não há edital publicado nem garantia de data."
+    },
+    {
+      "id": "dbb25d55398b",
+      "titulo": "Concurso BH: secretária anuncia novo edital para Educação em 2027",
+      "orgao": "Qconcursos Folha Dirigida",
+      "fonte": "Qconcursos Folha Dirigida",
+      "uf": "MG",
+      "cidade": "Belo Horizonte",
+      "estagio": "Previsto",
+      "janela_estimada": "6 a 12 meses",
+      "data_publicacao": "2026-12-17T15:41:15-03:00",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY0ZFbVYyYWRySFpvOEh0UW81TVVWRUY5Yy00U3c4bXFmRWliSU1iczNPYTFvZUJQTFVNMzdWRV91RHhHY3h2T3BueGxTclZPYjRTWFg5VV80di1USFhRaUhuNnUtMXdJNVRPN2c0Yzc1cnVianZNVjZwZFAzb1NfUlRrX0JEb2ZIUG53cUlR?oc=5",
+      "resumo": "Previsão de novo certame envolvendo Qconcursos Folha Dirigida, divulgada por Qconcursos Folha Dirigida. Não há edital publicado nem garantia de data."
     },
     {
       "id": "7b8575234a53",

@@ -1,15 +1,15 @@
 {
-  "atualizado_em": "2026-12-21T07:43:12-03:00",
-  "total_vagas": 37,
+  "atualizado_em": "2026-12-22T07:38:32-03:00",
+  "total_vagas": 39,
   "dias_retencao": 45,
   "feeds_consultados": 12,
   "feeds_com_sucesso": 12,
   "estatisticas": {
     "por_tipo": {
-      "CLT/PJ": 8,
+      "CLT/PJ": 9,
       "Concurso": 6,
       "Processo Seletivo": 22,
-      "Residência/Estágio": 1
+      "Residência/Estágio": 2
     },
     "por_uf": {
       "BA": 1,
@@ -17,17 +17,31 @@
       "MG": 4,
       "MS": 1,
       "MT": 4,
-      "NAO_INFORMADO": 3,
+      "NAO_INFORMADO": 4,
       "PA": 1,
       "RJ": 2,
       "RO": 1,
       "RR": 1,
       "RS": 2,
       "SC": 9,
-      "SP": 4
+      "SP": 5
     }
   },
   "vagas": [
+    {
+      "id": "c96afcb07ced",
+      "titulo": "Enfermagem, medicina e psicologia: Cachoeirinha abre vagas para estágios na rede de saúde; veja como participar",
+      "orgao": "Seguinte",
+      "fonte": "Seguinte",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "Residência/Estágio",
+      "data_publicacao": "2026-12-21T11:59:35-03:00",
+      "primeira_vez_vista": "2026-12-22T07:38:32-03:00",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNb3huNXdvZjBwc28wNzAyYkFtcDRPTElZQkhURWctdHZ3TXZsRmZ5b2kycW1zR2N0d1pSM1VJVE1LWnNVUU90Yy00YnlrVHBXZFdhOTUzWTJZYThKbnJ3d0pGQTRad1dGazZOdXNzZjRlMWhhdWVfbUM3UlBoWE1DY0xUTTI3R3ozdk1HQzVMSS01aG1JNzlZWVd4UmxCVHF5dThwNlZ6WTdRZHJXUnRScjdqNGs4N3hURmhDTGhtU0k2SE1z?oc=5",
+      "resumo": ""
+    },
     {
       "id": "0ae0c3d1ad72",
       "titulo": "Concurso USP professor doutor: inscrições abrem hoje para vaga de R$ 16.994,01 em Psicologia e Psicanálise",
@@ -124,6 +138,20 @@
       "data_publicacao": "2026-12-16T19:30:10-03:00",
       "primeira_vez_vista": "2026-12-16T19:30:10-03:00",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBTVHV5cTlCT3g3ZlhwcjNfSTZTYmJaSTdQMDdQVERpRWpURFhPSVp5TFU3Mkw5SVVYOTB2Z05aMm1GYVZLTWF5Z2RtTVVUWjFDakV3Z0EtRnI5bW81US1yQWx0b1VVRjg4X0FkS1JRajhiWi1HRF83OTNR0gF_QVVfeXFMTzNqNUgtSnc0RU1MSUtlZVRMdDF4aXU5STEzdEpRX1dBQmdMZ2VzVV8xQ3hrZVc5OTZraGZTMXB5QW01TVU1U0J5QjdwS0tqVURJcUc3Mko0MkluSlpPRHcyODRsekJ3OWRadkN3Qm91b01JanlIVXo1S2IyTXJtdw?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "d5ea280277e4",
+      "titulo": "USP oferece 8 mil vagas em curso gratuito online de neurociência e psicologia com certificado",
+      "orgao": "USP",
+      "fonte": "Hora Brasil",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-16T10:37:41-03:00",
+      "primeira_vez_vista": "2026-12-22T07:38:32-03:00",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcmpWZVEwTVdNbFJ2bXBIOEJQQ1ZlUXlGZURxNTIyV2RFeDNWZHlfZ0p1T1JxNnZrblJZYncwSFM5X0kwVW85Q3EzVnVrLUdyLTB1T2c2eDlBWDJZMXVUc0lEZlhqSnVqaTF5SjIzTnJUcTdjZTZtcHduYjd3NXRTX0E3MFduMmxrOHhfNl9NXzJ4UURvVUZ5SHJGbExlVVNJeVRkbk5OME50cVBiYnIxUkpCVTktODAtMTQ4Umh0TXdrd0VjVVhweXl5SFdVc1hZ?oc=5",
       "resumo": ""
     },
     {
@@ -275,7 +303,7 @@
       "estado": "Santa Catarina",
       "cidade": "Jaguaruna",
       "tipo": "Processo Seletivo",
-      "data_publicacao": "2026-12-12T18:40:34-03:00",
+      "data_publicacao": "2026-12-12T18:43:24-03:00",
       "primeira_vez_vista": "2026-12-12T18:40:34-03:00",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR3JVTlAtMWptbV9LbU1BaEMwOGpHWnVONGF6UFFzT0Y3anVkbF9Pc2RCTlgtTzlMV1VydHBGVEdkSXVTOC1mMkRrcWRKYlMyVThZVmtGRFB3d1J5VU42aEdHU3U2cGVtRUpfbGNJVy1XY1p6WnBtVXpKYThzMFFKRi1pY0M3aFR5d1RSREIySQ?oc=5",
       "resumo": ""
@@ -289,7 +317,7 @@
       "estado": "Santa Catarina",
       "cidade": "Jaguaruna",
       "tipo": "Processo Seletivo",
-      "data_publicacao": "2026-12-12T12:12:25-03:00",
+      "data_publicacao": "2026-12-12T05:00:00-03:00",
       "primeira_vez_vista": "2026-12-12T12:12:25-03:00",
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWFJ1YjNlNjlueHJLTWdzMVZCZlJub0JNbll1d1FFdnpIZ2w2WEVPT2ZhdXRhXzl1TU5PalROSGx1eVRlbDhFU2pfckdRY3BRb2YtYXZXUGh4dWt0d1AwR0RPcHlTNFhfaFR2SHZxZGNCcXRkX3pId0dCTUlJcWFkWU9PdEM2NTJYbVRnSlYwWWZqcmVHVGQ5T1c1a1A4U1YzdmVOTEo2ZnlTTjliRjdJUUJGSEVHakdRYlBnTGhiZ2dGbmc2WWtmaA?oc=5",
       "resumo": ""
