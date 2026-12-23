@@ -1,12 +1,12 @@
 {
-  "atualizado_em": "2026-12-22T07:38:32-03:00",
-  "total_vagas": 39,
+  "atualizado_em": "2026-12-23T07:39:39-03:00",
+  "total_vagas": 41,
   "dias_retencao": 45,
   "feeds_consultados": 12,
   "feeds_com_sucesso": 12,
   "estatisticas": {
     "por_tipo": {
-      "CLT/PJ": 9,
+      "CLT/PJ": 11,
       "Concurso": 6,
       "Processo Seletivo": 22,
       "Residência/Estágio": 2
@@ -17,17 +17,31 @@
       "MG": 4,
       "MS": 1,
       "MT": 4,
-      "NAO_INFORMADO": 4,
+      "NAO_INFORMADO": 5,
       "PA": 1,
       "RJ": 2,
       "RO": 1,
       "RR": 1,
       "RS": 2,
       "SC": 9,
-      "SP": 5
+      "SP": 6
     }
   },
   "vagas": [
+    {
+      "id": "327d119e64ad",
+      "titulo": "Unimed Andradina abre vaga para Psicólogo em Ilha Solteira (SP); veja requisitos e como enviar currículo",
+      "orgao": "Andravirtual",
+      "fonte": "Andravirtual",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "cidade": "Ilha Solteira",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-22T15:34:37-03:00",
+      "primeira_vez_vista": "2026-12-23T07:39:39-03:00",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPS2dtU1kyU3RLUkVPTWhzM0dmdHF0RkdVcHRLQTJ3QWpxMFFFazRWcVJOZk4zQjF3azlXX1FLdEx2NHdWVWZ6NWg0czU5eUlPUElGaVVoSzBJb3FBRDdhQ0xrOHdKZC1TUmpGTjVINDVBaVFKaC0xQUlLQnh2ZGwzOXpqYmh2LXphbEJ6VnhXU2FEYXRXUWhiT05UQzZMbzYzX0JMRlNUenlGX3ROREQ3UjRDcWlTWV9aMnV2cjhtUmh4VzBaS2gxQ25TakFEc0p6VS1HNEpGd3owbHFmMEg0M1NYYw?oc=5",
+      "resumo": ""
+    },
     {
       "id": "c96afcb07ced",
       "titulo": "Enfermagem, medicina e psicologia: Cachoeirinha abre vagas para estágios na rede de saúde; veja como participar",
@@ -194,6 +208,20 @@
       "data_publicacao": "2026-12-15T22:33:12-03:00",
       "primeira_vez_vista": "2026-12-21T07:43:12-03:00",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jX00zR2t1M3RjZnNib1dvS0dFa1kteHBpWFBHbGl4VDY4bGYtYWllLU01UHNEMXlTSk9KTHBTX213dUx4S1VtaGtsX2U1aVR5SWc?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "9d849650b2f1",
+      "titulo": "Cerejeiras seleciona psicólogo com salário de R$ 4.057,58, e inscrições terminam às 9h desta quarta (16)",
+      "orgao": "Eu Ideal",
+      "fonte": "Eu Ideal",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-15T22:13:00-03:00",
+      "primeira_vez_vista": "2026-12-15T22:13:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOZVF1WFVBNEVYREt5UnVqamdHd0ZrM2ttT20xRmw3U2xpcWw0MGJYTVZVT1NjbWhFeDVqa0JvZ2NiVWdJSjF2UVU0V0dldVlPQ00tTy1pa0o5V3ZyR1R1eEZWejhHYVJsa1UwSEZaLVgxVkRGclJFLVltRkRmVFgyRjlwZndOeWNjU2NSUXJkbUdSdzB3VXVVZTdiUjE5c2FrZHJ0SXRPMTlwME5tOXZJTEtWNVotVU03bmVoRGdWeXc3TlFSTm54amZMcnRXdGpVblo4c2NUSm9kaEdYOFpLdUZFcDFHRXZ1QXR1aXVwRGNUZ25FQWFjM0hR?oc=5",
       "resumo": ""
     },
     {
