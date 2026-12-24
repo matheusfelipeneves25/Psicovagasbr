@@ -1,12 +1,12 @@
 {
-  "atualizado_em": "2026-12-23T07:39:39-03:00",
-  "total_vagas": 41,
+  "atualizado_em": "2026-12-24T07:43:44-03:00",
+  "total_vagas": 42,
   "dias_retencao": 45,
   "feeds_consultados": 12,
   "feeds_com_sucesso": 12,
   "estatisticas": {
     "por_tipo": {
-      "CLT/PJ": 11,
+      "CLT/PJ": 12,
       "Concurso": 6,
       "Processo Seletivo": 22,
       "Residência/Estágio": 2
@@ -19,7 +19,7 @@
       "MT": 4,
       "NAO_INFORMADO": 5,
       "PA": 1,
-      "RJ": 2,
+      "RJ": 3,
       "RO": 1,
       "RR": 1,
       "RS": 2,
@@ -28,6 +28,20 @@
     }
   },
   "vagas": [
+    {
+      "id": "d83d16ef2629",
+      "titulo": "Professor substituto na UFF: vaga de Psicologia em Rio das Ostras paga R$ 6.157,29",
+      "orgao": "www.portalviu.com.br",
+      "fonte": "www.portalviu.com.br",
+      "uf": "RJ",
+      "estado": "Rio de Janeiro",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-23T14:59:00-03:00",
+      "primeira_vez_vista": "2026-12-24T07:43:44-03:00",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbnNzNGUxdE5yNk9vSDdnWWZCR0x1andUZnZQdGtBTGlkajVmam92T3otZW5sWS02QkNyOTFuZlFzUXpDTU9VdjdrQk1WRndkUHZJQXlrVGhKYUR3RTVBM1MyeEpfV2FZdHVfQ28tUmhPMTJsLVI3TEp1WmI1NERxcFcwX1ZPRV80SnRvNzBYanpDZw?oc=5",
+      "resumo": ""
+    },
     {
       "id": "327d119e64ad",
       "titulo": "Unimed Andradina abre vaga para Psicólogo em Ilha Solteira (SP); veja requisitos e como enviar currículo",

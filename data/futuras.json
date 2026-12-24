@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-23T07:39:48-03:00",
+  "atualizado_em": "2026-12-24T07:43:53-03:00",
   "total_futuras": 47,
   "dias_retencao": 120,
   "feeds_consultados": 10,
-  "feeds_com_sucesso": 10,
+  "feeds_com_sucesso": 9,
   "estatisticas": {
     "por_estagio": {
       "Banca definida": 8,
