@@ -1,23 +1,23 @@
 {
-  "atualizado_em": "2026-12-24T07:43:44-03:00",
-  "total_vagas": 42,
+  "atualizado_em": "2026-12-25T07:37:13-03:00",
+  "total_vagas": 44,
   "dias_retencao": 45,
   "feeds_consultados": 12,
   "feeds_com_sucesso": 12,
   "estatisticas": {
     "por_tipo": {
-      "CLT/PJ": 12,
+      "CLT/PJ": 13,
       "Concurso": 6,
-      "Processo Seletivo": 22,
+      "Processo Seletivo": 23,
       "Residência/Estágio": 2
     },
     "por_uf": {
       "BA": 1,
-      "CE": 4,
+      "CE": 5,
       "MG": 4,
       "MS": 1,
       "MT": 4,
-      "NAO_INFORMADO": 5,
+      "NAO_INFORMADO": 6,
       "PA": 1,
       "RJ": 3,
       "RO": 1,
@@ -28,6 +28,34 @@
     }
   },
   "vagas": [
+    {
+      "id": "7f246cb55734",
+      "titulo": "Hospital Regional Norte retifica processo seletivo para psicólogo",
+      "orgao": "Hospital Regional Norte",
+      "fonte": "Qconcursos Folha Dirigida",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "Processo Seletivo",
+      "data_publicacao": "2026-12-24T09:20:48-03:00",
+      "primeira_vez_vista": "2026-12-25T07:37:13-03:00",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNc1FSV0VIQzFUOHpFZmpfUmJOcHlMT0hyeUNCWWJlOWtzLTUtVmM0YnR6UXNVemZ4UlhjSEVxOVlMcnVlWW1UOHNuelNVZFAwbjROMFcxT2F1MUU0aXYxWU85NnRJamhaYjM3d2NJZ0RLMF8wTWlEWnM3TUt1Vl9XR1RYNHJBRFlSZ3AtUXp4a0NtUHJHMmdFUjduYzM?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "4b4fc56b6b83",
+      "titulo": "ISGH - CE prorroga inscrições para coordenador de psicologia hospitalar no HRN",
+      "orgao": "ISGH",
+      "fonte": "PCI Concursos",
+      "uf": "CE",
+      "estado": "Ceará",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-24T08:10:33-03:00",
+      "primeira_vez_vista": "2026-12-25T07:37:13-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNWhXb3FxZ01TSE55SDVlZGpEMkp4d2hPRWNFTmZ1ZU1Zc0h3U0JOWGVQb0ZtMDNfSTdEQkVFUVYzWkpsUDVuVThUc1VFLWJDNVBPV09qWXBTcHhOLUZfbklDTGVsY1JGZ0lXaDV3TlRfWGQyd01DWFMwMzY1eFNJbXB6ZmZOa2tyVUVhYjQ5UGhOQ05sQXNla1ZFTHR6SUtxRWFxUmxaZks2X2lBM2xrXzZKbWY1ZVRV?oc=5",
+      "resumo": ""
+    },
     {
       "id": "d83d16ef2629",
       "titulo": "Professor substituto na UFF: vaga de Psicologia em Rio das Ostras paga R$ 6.157,29",
@@ -253,20 +281,6 @@
       "resumo": ""
     },
     {
-      "id": "faa0ff16c795",
-      "titulo": "USP - SP abre concurso para professor doutor em Psicologia e Psicanálise",
-      "orgao": "USP",
-      "fonte": "PCI Concursos",
-      "uf": "SP",
-      "estado": "São Paulo",
-      "cidade": "",
-      "tipo": "Concurso",
-      "data_publicacao": "2026-12-15T10:43:27-03:00",
-      "primeira_vez_vista": "2026-12-15T10:43:27-03:00",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSzBUZ3hxaVotVVl4YkpkT09DdXM2TF9vQ05NejBjUFFsbVhJbnJNMnlrQ1VCZTNCNzhrYmplLVF2a0h5Y2l0bVlrR2ZvczliZWwydHpTVmg5VHczOGhwQnZ1LTZPM0lkbjd5bUFpNWNXbVlzQi1JXzB1NV9kcVpOaWN4aU84YkI1RkpHbkZYM3VQSDdTMkJ3MGlLWlpRUHY4WjBta1NpNUJTVGltcjFxcA?oc=5",
-      "resumo": ""
-    },
-    {
       "id": "423970a5a23b",
       "titulo": "TJMT abre processo seletivo para credenciamento de psicólogos em Aripuanã; inscrições começam em 18 de dezembro",
       "orgao": "TJMT",
@@ -281,6 +295,20 @@
       "resumo": ""
     },
     {
+      "id": "faa0ff16c795",
+      "titulo": "USP - SP abre concurso para professor doutor em Psicologia e Psicanálise",
+      "orgao": "USP",
+      "fonte": "PCI Concursos",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "cidade": "",
+      "tipo": "Concurso",
+      "data_publicacao": "2026-12-15T05:00:00-03:00",
+      "primeira_vez_vista": "2026-12-15T10:43:27-03:00",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSzBUZ3hxaVotVVl4YkpkT09DdXM2TF9vQ05NejBjUFFsbVhJbnJNMnlrQ1VCZTNCNzhrYmplLVF2a0h5Y2l0bVlrR2ZvczliZWwydHpTVmg5VHczOGhwQnZ1LTZPM0lkbjd5bUFpNWNXbVlzQi1JXzB1NV9kcVpOaWN4aU84YkI1RkpHbkZYM3VQSDdTMkJ3MGlLWlpRUHY4WjBta1NpNUJTVGltcjFxcA?oc=5",
+      "resumo": ""
+    },
+    {
       "id": "2346e256b5ca",
       "titulo": "UFF - RJ abre processo seletivo para professor substituto de psicologia",
       "orgao": "PCI Concursos",
@@ -289,7 +317,7 @@
       "estado": "Rio de Janeiro",
       "cidade": "",
       "tipo": "Processo Seletivo",
-      "data_publicacao": "2026-12-15T10:00:26-03:00",
+      "data_publicacao": "2026-12-15T05:00:00-03:00",
       "primeira_vez_vista": "2026-12-15T10:00:26-03:00",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdmx4a1g2UnpXUms4YTFFSzQtQ3JBbmVOYzdXM25iRXRIY1dCdi1HYWFPSjdWelFONGhKbTNnNnFQc1Q3Njc3RkEwY1J0NnNDXy0yVnJxOG8zNXlDQ2pMVnc1U29TSUQ2X2tWNnpNOVZ4cW42WE15TVI0cm5pUXlnZ2lBVzJaN1BDYVBpQ01vMGpfZ3NpRm9IbVdyZWpKRU5aUWtMX3NiX01ZcWdncWVB?oc=5",
       "resumo": ""
@@ -309,20 +337,6 @@
       "resumo": ""
     },
     {
-      "id": "58142f156314",
-      "titulo": "Prefeitura de Feliz - RS abre seleção para Agente Comunitário de Saúde e Psicólogo",
-      "orgao": "Prefeitura de Feliz",
-      "fonte": "PCI Concursos",
-      "uf": "RS",
-      "estado": "Rio Grande do Sul",
-      "cidade": "Feliz",
-      "tipo": "Processo Seletivo",
-      "data_publicacao": "2026-12-14T14:43:03-03:00",
-      "primeira_vez_vista": "2026-12-14T14:43:03-03:00",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNamh6WkNMZDdjYndKOUEyNDM4YnRrazVHNXUtNWdjSjF6MzVTV0ozRkgzOXRkM2gzemRTLU1KT3hicHBxd0IwYTZ1MEwtQ3E4YXFJUTdfdDRSREhOSVdoVENDME1JdEhXM1B2d3N1SDFBamJhejJ3RGMwV3dzOVlJQUxJZnZzYXY4akRXdFNBZkdSa2NGZmF0OFJLOFBlSEpIb2I0bUN4NFB1X3FncllGSXdSN0lsaDBCYWtvcFh3?oc=5",
-      "resumo": ""
-    },
-    {
       "id": "c640ea1dc26a",
       "titulo": "APAC de Divinópolis abre oportunidades para psicólogo e assistente social",
       "orgao": "APAC de Divinópolis",
@@ -334,6 +348,20 @@
       "data_publicacao": "2026-12-14T12:26:39-03:00",
       "primeira_vez_vista": "2026-12-14T12:26:39-03:00",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVzBxQU8xVHZ6anVWTFRTajlRU3hqcldGU0xrWGEtQlhNWHZyOXBKdDZpNWZHUE9sbDFsT0dzanR2dFRuLU5nZGR0dkNMRm1ObEYwM01HRkpJY3Y3TW56aE1ybzdpazdUWFBwZ2lfRWVxdU9XVDYxTTc0QVh1X2RGTWd6SWRCV3U4dm5RSVd1V2lfcTBLRjZjLUtB?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "58142f156314",
+      "titulo": "Prefeitura de Feliz - RS abre seleção para Agente Comunitário de Saúde e Psicólogo",
+      "orgao": "Prefeitura de Feliz",
+      "fonte": "PCI Concursos",
+      "uf": "RS",
+      "estado": "Rio Grande do Sul",
+      "cidade": "Feliz",
+      "tipo": "Processo Seletivo",
+      "data_publicacao": "2026-12-14T05:00:00-03:00",
+      "primeira_vez_vista": "2026-12-14T14:43:03-03:00",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNamh6WkNMZDdjYndKOUEyNDM4YnRrazVHNXUtNWdjSjF6MzVTV0ozRkgzOXRkM2gzemRTLU1KT3hicHBxd0IwYTZ1MEwtQ3E4YXFJUTdfdDRSREhOSVdoVENDME1JdEhXM1B2d3N1SDFBamJhejJ3RGMwV3dzOVlJQUxJZnZzYXY4akRXdFNBZkdSa2NGZmF0OFJLOFBlSEpIb2I0bUN4NFB1X3FncllGSXdSN0lsaDBCYWtvcFh3?oc=5",
       "resumo": ""
     },
     {

@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "2026-12-24T07:43:53-03:00",
-  "total_futuras": 47,
+  "atualizado_em": "2026-12-25T07:37:23-03:00",
+  "total_futuras": 48,
   "dias_retencao": 120,
   "feeds_consultados": 10,
-  "feeds_com_sucesso": 9,
+  "feeds_com_sucesso": 10,
   "estatisticas": {
     "por_estagio": {
       "Banca definida": 8,
-      "Comissão formada": 15,
+      "Comissão formada": 16,
       "Autorizado": 3,
       "Previsto": 17,
       "Rumor / Em estudo": 4
@@ -17,7 +17,7 @@
       "AM": 2,
       "BA": 6,
       "DF": 1,
-      "ES": 2,
+      "ES": 3,
       "GO": 1,
       "MA": 4,
       "MG": 6,
@@ -47,6 +47,19 @@
       "data_publicacao": "2026-12-21T09:12:42-03:00",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92OGlLWVVOVnFqeUJCU1BCS0pLOWU3SVFrcTJwS01WVWtaQ3YwajBQM2RaZlBNdTFuS2hUZWh5MThCYkpqUktlX1ZhVE1WRGFFdTVBbTZCQ05NUS1vaFVqQQ?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Magistrar para TJ ES. O edital ainda não foi lançado; acompanhe pela fonte original."
+    },
+    {
+      "id": "6dd4c67e9f0a",
+      "titulo": "Concurso TJ ES: comissão é formada para edital na área de TI!",
+      "orgao": "TJ ES",
+      "fonte": "Blog Gran Cursos Online",
+      "uf": "ES",
+      "cidade": "",
+      "estagio": "Comissão formada",
+      "janela_estimada": "Próximos 6 meses",
+      "data_publicacao": "2026-12-18T12:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBGcmIxLTMzVjlMa1hhTkRRT04zQnNvTUlUUzJiMUhkendrbEx2QXVjMVlZR3JhcWp3N2FxR2ljLTNNaE82NFpQdmE2UFFDM29nZkZJaWZZamp6X2ZGRF9LNU53?oc=5",
+      "resumo": "Movimentação interna (comissão formada) reportada por Blog Gran Cursos Online para TJ ES. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
     {
       "id": "f109919102ed",
@@ -122,7 +135,7 @@
       "cidade": "",
       "estagio": "Previsto",
       "janela_estimada": "6 a 12 meses",
-      "data_publicacao": "2026-12-16T04:55:00-03:00",
+      "data_publicacao": "2026-12-16T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwRndNSWVObzZyaU96OWM2SmplZVR3bjhlbXNVVGVKeGdqNUxRNmM2NHBFMzBnZVh3Y0Uxc0tJU0ZzSGdrYmRYNk5nSXBDZHVRblNDTXRYRzB4S0NDdFhScFIxdWXSAWpBVV95cUxNemdJODZqbFozX01wWVB0MEJoT01Pdi1IWWVwWXlDZUhJRkk1RGhyWUVxbDhhODVYY3JqcDg0WS0xaVVwQlZQSnVXbEJoamJBVlFaYms1emJ3N3pKZXVYV2NJZGR5TnRYZ2VB?oc=5",
       "resumo": "Previsão de novo certame envolvendo INSS, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
     },
@@ -135,7 +148,7 @@
       "cidade": "",
       "estagio": "Comissão formada",
       "janela_estimada": "Próximos 6 meses",
-      "data_publicacao": "2026-12-16T04:38:00-03:00",
+      "data_publicacao": "2026-12-16T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tbnUzWmpva0taTWNNMWxoRnI4Zy1ycHQwaFNncC1tZzV1bEcyV3BwNWFlZldfbGhkSWJmWnhYS1dlVGFJSlpOckR1Y05ZcFlaWlJ0TGUyR2ItdUM4b2Fpczc2ZEEzS0hIcFlBWkln0gFzQVVfeXFMTU1Ra3U3TDA0NTJlRlJKNmRuQ3ppd1VsbFlnYjVsc2J4NkpyQllCQUhnYkg3TFpITThNendCdHFsTzRSem03OHJicGVyQUEyXzNMUTNtbWtQNDhOQUxYT2hTX0JRRlRZNEpwZFpNejZVZnhVNA?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para Bombeiro PR. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
