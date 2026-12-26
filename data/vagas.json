@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T07:37:13-03:00",
+  "atualizado_em": "2026-12-26T07:25:02-03:00",
   "total_vagas": 44,
   "dias_retencao": 45,
   "feeds_consultados": 12,
@@ -197,20 +197,6 @@
       "resumo": ""
     },
     {
-      "id": "d5ea280277e4",
-      "titulo": "USP oferece 8 mil vagas em curso gratuito online de neurociência e psicologia com certificado",
-      "orgao": "USP",
-      "fonte": "Hora Brasil",
-      "uf": "SP",
-      "estado": "São Paulo",
-      "cidade": "",
-      "tipo": "CLT/PJ",
-      "data_publicacao": "2026-12-16T10:37:41-03:00",
-      "primeira_vez_vista": "2026-12-22T07:38:32-03:00",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcmpWZVEwTVdNbFJ2bXBIOEJQQ1ZlUXlGZURxNTIyV2RFeDNWZHlfZ0p1T1JxNnZrblJZYncwSFM5X0kwVW85Q3EzVnVrLUdyLTB1T2c2eDlBWDJZMXVUc0lEZlhqSnVqaTF5SjIzTnJUcTdjZTZtcHduYjd3NXRTX0E3MFduMmxrOHhfNl9NXzJ4UURvVUZ5SHJGbExlVVNJeVRkbk5OME50cVBiYnIxUkpCVTktODAtMTQ4Umh0TXdrd0VjVVhweXl5SFdVc1hZ?oc=5",
-      "resumo": ""
-    },
-    {
       "id": "d1dc55851082",
       "titulo": "CRP-03 abre seleção para estágio em Psicologia na Comissão de Ética",
       "orgao": "CRP-03",
@@ -222,6 +208,20 @@
       "data_publicacao": "2026-12-16T10:37:37-03:00",
       "primeira_vez_vista": "2026-12-16T10:37:37-03:00",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMXdMQVdtUlZDTi1xUUpUck9GQzdLOV90QkhrRGV6OGR1UkR4Q0UyLVZlYWhMdUg5U0RNekU0OWhPelZVVGFQa21MenFoQ1BDNGpLZEtwdGJ6TkVIZEJVZzRTS1dGWkFZZVByZG9rWGtNUzduVzFZVkhScXlrdjkxUV9aOFJ3WmgtWnA2MURISHE3QkYyRERmTg?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "d5ea280277e4",
+      "titulo": "USP oferece 8 mil vagas em curso gratuito online de neurociência e psicologia com certificado",
+      "orgao": "USP",
+      "fonte": "Hora Brasil",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-16T05:00:00-03:00",
+      "primeira_vez_vista": "2026-12-22T07:38:32-03:00",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcmpWZVEwTVdNbFJ2bXBIOEJQQ1ZlUXlGZURxNTIyV2RFeDNWZHlfZ0p1T1JxNnZrblJZYncwSFM5X0kwVW85Q3EzVnVrLUdyLTB1T2c2eDlBWDJZMXVUc0lEZlhqSnVqaTF5SjIzTnJUcTdjZTZtcHduYjd3NXRTX0E3MFduMmxrOHhfNl9NXzJ4UURvVUZ5SHJGbExlVVNJeVRkbk5OME50cVBiYnIxUkpCVTktODAtMTQ4Umh0TXdrd0VjVVhweXl5SFdVc1hZ?oc=5",
       "resumo": ""
     },
     {
