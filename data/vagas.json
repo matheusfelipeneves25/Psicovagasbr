@@ -1,14 +1,14 @@
 {
-  "atualizado_em": "2026-12-26T07:25:02-03:00",
-  "total_vagas": 44,
+  "atualizado_em": "2026-12-27T07:26:05-03:00",
+  "total_vagas": 46,
   "dias_retencao": 45,
   "feeds_consultados": 12,
-  "feeds_com_sucesso": 12,
+  "feeds_com_sucesso": 11,
   "estatisticas": {
     "por_tipo": {
       "CLT/PJ": 13,
-      "Concurso": 6,
-      "Processo Seletivo": 23,
+      "Concurso": 7,
+      "Processo Seletivo": 24,
       "Residência/Estágio": 2
     },
     "por_uf": {
@@ -17,9 +17,9 @@
       "MG": 4,
       "MS": 1,
       "MT": 4,
-      "NAO_INFORMADO": 6,
+      "NAO_INFORMADO": 7,
       "PA": 1,
-      "RJ": 3,
+      "RJ": 4,
       "RO": 1,
       "RR": 1,
       "RS": 2,
@@ -28,6 +28,20 @@
     }
   },
   "vagas": [
+    {
+      "id": "8f82c9c5083b",
+      "titulo": "UFF abre seleção para Professor Substituto em Psicologia da Educação; R$ 6.157,29",
+      "orgao": "Meu Preparatório",
+      "fonte": "Meu Preparatório",
+      "uf": "RJ",
+      "estado": "Rio de Janeiro",
+      "cidade": "",
+      "tipo": "Processo Seletivo",
+      "data_publicacao": "2026-12-26T14:06:56-03:00",
+      "primeira_vez_vista": "2026-12-27T07:26:05-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRmlEdjUtWDY0SlZtWGtMUmxBdzRPZjhQSFFFZ2kzODFZd00yaHZ3U0JjbUlubTExNnQwVTlfdWJXaEE3aE8zVXp4VHBablRRb3BKQWZoMTFDSU1YQzJidVB5M1VmcDNTb0lfdUNZcE5TSUZuQlpOTFNUVmtCSWthZ3ZuRDFiaDl1eXZrMjEtTEgtNEJ5b041Q2laZXdETWlHanhmMWcwNmFwQkdhVzJIcW90Y0ZvNEhVVFR4bFhOUC14Zw?oc=5",
+      "resumo": ""
+    },
     {
       "id": "7f246cb55734",
       "titulo": "Hospital Regional Norte retifica processo seletivo para psicólogo",
@@ -40,6 +54,20 @@
       "data_publicacao": "2026-12-24T09:20:48-03:00",
       "primeira_vez_vista": "2026-12-25T07:37:13-03:00",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNc1FSV0VIQzFUOHpFZmpfUmJOcHlMT0hyeUNCWWJlOWtzLTUtVmM0YnR6UXNVemZ4UlhjSEVxOVlMcnVlWW1UOHNuelNVZFAwbjROMFcxT2F1MUU0aXYxWU85NnRJamhaYjM3d2NJZ0RLMF8wTWlEWnM3TUt1Vl9XR1RYNHJBRFlSZ3AtUXp4a0NtUHJHMmdFUjduYzM?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "0243db2f52bc",
+      "titulo": "Concurso para Psicólogo: 85 com inscrições abertas",
+      "orgao": "Ache Concursos",
+      "fonte": "Ache Concursos",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "Concurso",
+      "data_publicacao": "2026-12-24T09:18:47-03:00",
+      "primeira_vez_vista": "2026-12-27T07:26:05-03:00",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBiUWUzZmVOblk0Qm1YemlQWHQ2M0ppeGNZU2l3eEtaMnktTXp2Uzc5RFhLQndXbTB4RElLQnhOSjlXQk4tNTdERXhwek4xdENWX0lLZVgzVVBYbnhmZ1dLYjlMbE42TkNpU3YzbnVOdGdCdw?oc=5",
       "resumo": ""
     },
     {
