@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-27T07:26:05-03:00",
+  "atualizado_em": "2026-12-28T07:44:45-03:00",
   "total_vagas": 46,
   "dias_retencao": 45,
   "feeds_consultados": 12,
-  "feeds_com_sucesso": 11,
+  "feeds_com_sucesso": 12,
   "estatisticas": {
     "por_tipo": {
       "CLT/PJ": 13,
@@ -491,6 +491,20 @@
       "resumo": ""
     },
     {
+      "id": "13d06dd60394",
+      "titulo": "FGV ABRE INSCRIÇÕES PARA O CONCURSO PÚBLICO DO CONSELHO REGIONAL DE PSICOLOGIA DA 5ª REGIÃO (CRP/05)",
+      "orgao": "CRP/05",
+      "fonte": "O Gonçalense",
+      "uf": "RJ",
+      "estado": "Rio de Janeiro",
+      "cidade": "",
+      "tipo": "Concurso",
+      "data_publicacao": "2026-12-09T14:21:47-03:00",
+      "primeira_vez_vista": "2026-12-09T05:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNFJhVmVUejU2bWpjSmtkYlMzRHpJSjlHaHlNazJ0TGdSLXY5RnJuVlRneXF1UzY3Y2MtNmtNTzB3ZnFMbWxJbDd4dE95QnV3Z1dxb010b0M3SkZoUnZKNG1XVWdJUllOa2Z5elhTczJZOFZ5b0ZwVFlWM1MzTDJGN3NrTXAtWUpWMEIweDZGQ2RXaHBYZjB3SzdyUjdJUjEzaC1Zb1pTeWtvejRIMjBQTUcxSl9KOHdVUnpVcEl1TnRuQjY2ZXZXc3VmZUU?oc=5",
+      "resumo": ""
+    },
+    {
       "id": "bad6b56b1a2f",
       "titulo": "Processo seletivo de Timóteo tem vagas para oficinas, esporte, serviço social, psicologia e motorista",
       "orgao": "Vale 24 Horas",
@@ -516,20 +530,6 @@
       "data_publicacao": "2026-12-09T05:00:00-03:00",
       "primeira_vez_vista": "2026-12-09T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNeXExd2RRMXVoVl9uY1V6TEVnTXZpTzN1aFNZWkkzRUVwNUlmbzB3R0RuamdPSHBqOVBMYm8wYm94Qm9TRk5hNFdkUGdfM19Wc3VTeWpVT1NKOEhpZ1dTWU1VTFgwX1ZPaFg2dUstTEp1R2JJVmkzdmUtcVdJQTZwd3dkU01tVXNibEtmUjM4NUY3dTdGVXJack5Lek42UldBZTBwZ05maTR5NlEwbVJaZ2UzWGRWQWZQTGt5Q05ldGZhdE9rQ2hONEZLM3BucDBGV3Y0d1JGc2g5YXU0SFZlNGRGbmZHQXcza3dNdWVpdlhWeE9WN2tzdF9kSkhGNzZCQTJlR2tiNHlNVmFCU1Aya09nR2p0YTJh0gGnAkFVX3lxTFBlVk5pX2NxNHEycF9MMHpnSjRkckRLR0g3TmlreUwySm5pLWlmWHptbVpUOUFKakxtR2RWakNoLTB4N0I2a1BBMU8zOF9KbERaVkxiSkdoNkk0cmhwaFhmUjlDY3pzRVlIMVgyUmdWa1UwUHBmb2RBVnVtalJTMFV0OW15UXA2WUU2T0dUa1dXUjVjcXpZSl9HSnl2QmRLUWV0Y1hscUxkS3Nod29UM0RSNl82Z1VXNzRZSjZkZG81WEVoMzRJazNGTDhJVHBDeFl5V3QyRmk5UHQ5SklxdE9hd0syYUd2M20xVGluV2UwaTcyNUQxSjZZNHExTXZma05hOXg4bXhlb0ZYY2xaV3RsR2RPMzY4cE1fM1hwMWZ2SlVKQ1Y0S0E?oc=5",
-      "resumo": ""
-    },
-    {
-      "id": "13d06dd60394",
-      "titulo": "FGV ABRE INSCRIÇÕES PARA O CONCURSO PÚBLICO DO CONSELHO REGIONAL DE PSICOLOGIA DA 5ª REGIÃO (CRP/05)",
-      "orgao": "CRP/05",
-      "fonte": "O Gonçalense",
-      "uf": "RJ",
-      "estado": "Rio de Janeiro",
-      "cidade": "",
-      "tipo": "Concurso",
-      "data_publicacao": "2026-12-09T05:00:00-03:00",
-      "primeira_vez_vista": "2026-12-09T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNFJhVmVUejU2bWpjSmtkYlMzRHpJSjlHaHlNazJ0TGdSLXY5RnJuVlRneXF1UzY3Y2MtNmtNTzB3ZnFMbWxJbDd4dE95QnV3Z1dxb010b0M3SkZoUnZKNG1XVWdJUllOa2Z5elhTczJZOFZ5b0ZwVFlWM1MzTDJGN3NrTXAtWUpWMEIweDZGQ2RXaHBYZjB3SzdyUjdJUjEzaC1Zb1pTeWtvejRIMjBQTUcxSl9KOHdVUnpVcEl1TnRuQjY2ZXZXc3VmZUU?oc=5",
       "resumo": ""
     },
     {
