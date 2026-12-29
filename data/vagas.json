@@ -1,12 +1,12 @@
 {
-  "atualizado_em": "2026-12-28T07:44:45-03:00",
-  "total_vagas": 46,
+  "atualizado_em": "2026-12-29T07:43:08-03:00",
+  "total_vagas": 47,
   "dias_retencao": 45,
   "feeds_consultados": 12,
-  "feeds_com_sucesso": 12,
+  "feeds_com_sucesso": 11,
   "estatisticas": {
     "por_tipo": {
-      "CLT/PJ": 13,
+      "CLT/PJ": 14,
       "Concurso": 7,
       "Processo Seletivo": 24,
       "Residência/Estágio": 2
@@ -17,7 +17,7 @@
       "MG": 4,
       "MS": 1,
       "MT": 4,
-      "NAO_INFORMADO": 7,
+      "NAO_INFORMADO": 8,
       "PA": 1,
       "RJ": 4,
       "RO": 1,
@@ -28,6 +28,20 @@
     }
   },
   "vagas": [
+    {
+      "id": "7dc47e872f0e",
+      "titulo": "'E o emprego, como vai?' Psicóloga de Harvard ensina a responder às cobranças da família no Natal",
+      "orgao": "Exame",
+      "fonte": "Exame",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "CLT/PJ",
+      "data_publicacao": "2026-12-28T10:37:02-03:00",
+      "primeira_vez_vista": "2026-12-29T07:43:08-03:00",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQWEdPcy16VHlFSGJwWDRaOFp6RWhaMFFfc19uQzZLUjN2YlRhMkJNUVFIWFBkN3E1ZVhZUnhyaHlCYy1NdHdxTmUybFdCOFpNWVB6M3p3WVJ1dWF4LThKaUZ4TWFqUGxJTndkcDJhWUh1NDdnQnk5V1FJVURRQzlGVjJHeWRoNjlwUWNvLUxGWUx3UDR3WlRDbGZSd19jREJDQTZmU0ZfSks3WS1Qb2tYZGlFcndNRkk3WlFtZmpB?oc=5",
+      "resumo": ""
+    },
     {
       "id": "8f82c9c5083b",
       "titulo": "UFF abre seleção para Professor Substituto em Psicologia da Educação; R$ 6.157,29",
@@ -43,6 +57,20 @@
       "resumo": ""
     },
     {
+      "id": "0243db2f52bc",
+      "titulo": "Concurso para Psicólogo: 85 com inscrições abertas",
+      "orgao": "Ache Concursos",
+      "fonte": "Ache Concursos",
+      "uf": "",
+      "estado": "Não informado",
+      "cidade": "",
+      "tipo": "Concurso",
+      "data_publicacao": "2026-12-26T08:16:00-03:00",
+      "primeira_vez_vista": "2026-12-27T07:26:05-03:00",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBiUWUzZmVOblk0Qm1YemlQWHQ2M0ppeGNZU2l3eEtaMnktTXp2Uzc5RFhLQndXbTB4RElLQnhOSjlXQk4tNTdERXhwek4xdENWX0lLZVgzVVBYbnhmZ1dLYjlMbE42TkNpU3YzbnVOdGdCdw?oc=5",
+      "resumo": ""
+    },
+    {
       "id": "7f246cb55734",
       "titulo": "Hospital Regional Norte retifica processo seletivo para psicólogo",
       "orgao": "Hospital Regional Norte",
@@ -54,20 +82,6 @@
       "data_publicacao": "2026-12-24T09:20:48-03:00",
       "primeira_vez_vista": "2026-12-25T07:37:13-03:00",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNc1FSV0VIQzFUOHpFZmpfUmJOcHlMT0hyeUNCWWJlOWtzLTUtVmM0YnR6UXNVemZ4UlhjSEVxOVlMcnVlWW1UOHNuelNVZFAwbjROMFcxT2F1MUU0aXYxWU85NnRJamhaYjM3d2NJZ0RLMF8wTWlEWnM3TUt1Vl9XR1RYNHJBRFlSZ3AtUXp4a0NtUHJHMmdFUjduYzM?oc=5",
-      "resumo": ""
-    },
-    {
-      "id": "0243db2f52bc",
-      "titulo": "Concurso para Psicólogo: 85 com inscrições abertas",
-      "orgao": "Ache Concursos",
-      "fonte": "Ache Concursos",
-      "uf": "",
-      "estado": "Não informado",
-      "cidade": "",
-      "tipo": "Concurso",
-      "data_publicacao": "2026-12-24T09:18:47-03:00",
-      "primeira_vez_vista": "2026-12-27T07:26:05-03:00",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBiUWUzZmVOblk0Qm1YemlQWHQ2M0ppeGNZU2l3eEtaMnktTXp2Uzc5RFhLQndXbTB4RElLQnhOSjlXQk4tNTdERXhwek4xdENWX0lLZVgzVVBYbnhmZ1dLYjlMbE42TkNpU3YzbnVOdGdCdw?oc=5",
       "resumo": ""
     },
     {
@@ -127,20 +141,6 @@
       "resumo": ""
     },
     {
-      "id": "0ae0c3d1ad72",
-      "titulo": "Concurso USP professor doutor: inscrições abrem hoje para vaga de R$ 16.994,01 em Psicologia e Psicanálise",
-      "orgao": "USP",
-      "fonte": "Imprensa 24h",
-      "uf": "SP",
-      "estado": "São Paulo",
-      "cidade": "",
-      "tipo": "Concurso",
-      "data_publicacao": "2026-12-18T10:10:54-03:00",
-      "primeira_vez_vista": "2026-12-18T10:10:54-03:00",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeGphX2MzREVwYzBSdTVVMkxfWlYyVmJZWmpFMDdmTHV3azJ1MHE0TC1TVW9CWVl3b05MNFd0bE1JdGR4cS1QcDJJTmtBcEI0dzNMamFoOFh3YTFtSTBmc3ljVnZjSC1MMnBydVRaQWJ6Q3U1TFBHNER3TXAwVkFLT3JPeTE3cW5iblJsSjN1TjU3SG5IaG9TaXJtNUo?oc=5",
-      "resumo": ""
-    },
-    {
       "id": "ee1fdf492c8c",
       "titulo": "Casa Lar Pequeno Príncipe abre processo seletivo para psicóloga em Lindóia do Sul SC",
       "orgao": "Casa Lar Pequeno Príncipe",
@@ -152,6 +152,20 @@
       "data_publicacao": "2026-12-18T08:23:40-03:00",
       "primeira_vez_vista": "2026-12-18T08:23:40-03:00",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVDZaUGs3Rkh4aUk1VTlBcHpvaFpQdnBJeEMtcjV1NkRzUHFEMkc4c18yanBkNFcwMlcxdHBxZWgwdG5yNDBzT3NxcjRLeTJOejFteWk0em9hQnpFaVNuSnI4ZUYzdVVtSDNUaDhzc1d1c1pQeWN0VEJ1V3l4TURUa3ZvMVg5MWlQTkJQQWJMNnhxQnVEMG9BdkwyVk1sWVI1cGUxVG0xMF9rYk5JZEowZHZHdXNpQQ?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "0ae0c3d1ad72",
+      "titulo": "Concurso USP professor doutor: inscrições abrem hoje para vaga de R$ 16.994,01 em Psicologia e Psicanálise",
+      "orgao": "USP",
+      "fonte": "Imprensa 24h",
+      "uf": "SP",
+      "estado": "São Paulo",
+      "cidade": "",
+      "tipo": "Concurso",
+      "data_publicacao": "2026-12-18T05:00:00-03:00",
+      "primeira_vez_vista": "2026-12-18T10:10:54-03:00",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeGphX2MzREVwYzBSdTVVMkxfWlYyVmJZWmpFMDdmTHV3azJ1MHE0TC1TVW9CWVl3b05MNFd0bE1JdGR4cS1QcDJJTmtBcEI0dzNMamFoOFh3YTFtSTBmc3ljVnZjSC1MMnBydVRaQWJ6Q3U1TFBHNER3TXAwVkFLT3JPeTE3cW5iblJsSjN1TjU3SG5IaG9TaXJtNUo?oc=5",
       "resumo": ""
     },
     {
@@ -233,7 +247,7 @@
       "estado": "Bahia",
       "cidade": "",
       "tipo": "Residência/Estágio",
-      "data_publicacao": "2026-12-16T10:37:37-03:00",
+      "data_publicacao": "2026-12-16T05:00:00-03:00",
       "primeira_vez_vista": "2026-12-16T10:37:37-03:00",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMXdMQVdtUlZDTi1xUUpUck9GQzdLOV90QkhrRGV6OGR1UkR4Q0UyLVZlYWhMdUg5U0RNekU0OWhPelZVVGFQa21MenFoQ1BDNGpLZEtwdGJ6TkVIZEJVZzRTS1dGWkFZZVByZG9rWGtNUzduVzFZVkhScXlrdjkxUV9aOFJ3WmgtWnA2MURISHE3QkYyRERmTg?oc=5",
       "resumo": ""

@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "2026-12-28T07:44:54-03:00",
-  "total_futuras": 48,
+  "atualizado_em": "2026-12-29T07:43:17-03:00",
+  "total_futuras": 49,
   "dias_retencao": 120,
   "feeds_consultados": 10,
   "feeds_com_sucesso": 10,
   "estatisticas": {
     "por_estagio": {
       "Banca definida": 8,
-      "Comissão formada": 16,
+      "Comissão formada": 17,
       "Autorizado": 3,
       "Previsto": 17,
       "Rumor / Em estudo": 4
@@ -19,14 +19,14 @@
       "DF": 1,
       "ES": 3,
       "GO": 1,
+      "Indefinida": 1,
       "MA": 4,
-      "MG": 6,
+      "MG": 7,
       "MS": 2,
       "Nacional": 4,
       "PA": 1,
       "PB": 1,
       "PE": 2,
-      "PI": 1,
       "PR": 1,
       "RJ": 3,
       "RS": 3,
@@ -35,6 +35,19 @@
     }
   },
   "futuras": [
+    {
+      "id": "173d870edb0a",
+      "titulo": "Concurso TJ BA: novo edital em estudos para 2027!",
+      "orgao": "TJ BA",
+      "fonte": "Estratégia Concursos",
+      "uf": "BA",
+      "cidade": "",
+      "estagio": "Rumor / Em estudo",
+      "janela_estimada": "Sem data definida",
+      "data_publicacao": "2026-12-28T16:07:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FemxneHRRSXFoaFlzODBDZjREQ3hRQ1k3UlhiczJmZ29fQmF0Wm9WalVzYkF5WWg4X0xaQmVVTkhpVktGMlRUS3h6UzVjSTBQbnpjODJDV1BESkRnaXUzNHd2QjRrUdIBa0FVX3lxTE95Sy1INF9HRlk2NER4aFhtT1Zycng0SWpVXzJYbGlzNVByTWF5amdScXNacXlOdTBDQ0lzLWVMZzQ1RzFwOVZZbDZHVjd2OGJHTHBvY3hpZVlTNHUtdWFaN2lfLWliRFVPb0dB?oc=5",
+      "resumo": "Estudo ou pedido preliminar noticiado por Estratégia Concursos envolvendo TJ BA. Fase inicial sem confirmação de edital ou calendário."
+    },
     {
       "id": "cd60084b16bc",
       "titulo": "Concurso TJ ES Servidores: comissão formada para área de TI",
@@ -149,7 +162,7 @@
       "estagio": "Comissão formada",
       "janela_estimada": "Próximos 6 meses",
       "data_publicacao": "2026-12-16T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tbnUzWmpva0taTWNNMWxoRnI4Zy1ycHQwaFNncC1tZzV1bEcyV3BwNWFlZldfbGhkSWJmWnhYS1dlVGFJSlpOckR1Y05ZcFlaWlJ0TGUyR2ItdUM4b2Fpczc2ZEEzS0hIcFlBWkln0gFzQVVfeXFMTU1Ra3U3TDA0NTJlRlJKNmRuQ3ppd1VsbFlnYjVsc2J4NkpyQllCQUhnYkg3TFpITThNendCdHFsTzRSem03OHJicGVyQUEyXzNMUTNtbWtQNDhOQUxYT2hTX0JRRlRZNEpwZFpNejZVZnhVNA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tbnUzWmpva0taTWNNMWxoRnI4Zy1ycHQwaFNncC1tZzV1bEcyV3BwNWFlZldfbGhkSWJmWnhYS1dlVGFJSlpOckR1Y05ZcFlaWlJ0TGUyR2ItdUM4b2Fpczc2ZEEzS0hIcFlBWkln0gHKAUFVX3lxTFBwdFdwc2wtVkxaRm9PNDJFSTB1Tm8xRVRhazZUWDBacnFUZHVKREJhMkNjUTZOQ1pGbUFHdHM4aGVyYU9PRlZuS3liSkJIRm5UYlkxcWp2dl9CYUNQUnk1SXVlSWJwT0s3QmY0Wmh1c012bnVlTDVoZDJWWTJGdjhmRkdOQjBuUm4tblVXcWJ3UlRjQkVwaUk5LXBYYXhaclFPcERiSkhrSGg4OUczUVY4SjktWFhEd2h6dDVGNEk2Nmh4NHJyRFVrX1E?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para Bombeiro PR. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
     {
@@ -164,6 +177,19 @@
       "data_publicacao": "2026-12-14T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBETmpLdlpWRGlzbmxPMWY0bWtoU0NKUkJEekFiV1hkamlZSEJmRk1RR0NUcW5ybWc5VW1JMURkRzV1MEdEYTFwTDN1RXRkUlRRYlpURTlycTlHQ2lKZHE0RU5R?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Blog Gran Cursos Online para MP PA. O edital ainda não foi lançado; acompanhe pela fonte original."
+    },
+    {
+      "id": "beea5072e337",
+      "titulo": "Concurso Prefeitura de Altamira: comissão formada",
+      "orgao": "Prefeitura de Altamira",
+      "fonte": "Estratégia Concursos",
+      "uf": "Indefinida",
+      "cidade": "Altamira",
+      "estagio": "Comissão formada",
+      "janela_estimada": "Próximos 6 meses",
+      "data_publicacao": "2026-12-14T05:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9tY2swaUZJeEdNTVNJdFE3WHN6Zm1aYktnRnM5T2lqMW54UnZPSXhmc2g5RHh3OWdtUzc1cThvdmdPalpQT2JOaWhaaFpqb2hzWjkyNnNEZFFocmZOUnlUbG42ZFloRE95Vm1ZZGpzU1NncmpSMU81d9IBfkFVX3lxTFBqN1BWMHotNk5NOXdKX2tlSFlraHh5TURhSTJnS3R5R1dGMzMwbjg3T051R3FlU3JWRHJlQjA5V3lWMDFQZFBoY0c0NkFPcVBuWDA2VWtXWlQzWktMb3NUa2pRQzlwNENua2JWbG5CMnlSTi1DM3lHcThtYWhzZw?oc=5",
+      "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para Prefeitura de Altamira. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
     {
       "id": "774e4a28a2e8",
@@ -192,19 +218,6 @@
       "resumo": "Estudo ou pedido preliminar noticiado por Blog Gran Cursos Online envolvendo TJ BA. Fase inicial sem confirmação de edital ou calendário."
     },
     {
-      "id": "173d870edb0a",
-      "titulo": "Concurso TJ BA: novo edital em estudos para 2027!",
-      "orgao": "TJ BA",
-      "fonte": "Estratégia Concursos",
-      "uf": "BA",
-      "cidade": "",
-      "estagio": "Rumor / Em estudo",
-      "janela_estimada": "Sem data definida",
-      "data_publicacao": "2026-12-04T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FemxneHRRSXFoaFlzODBDZjREQ3hRQ1k3UlhiczJmZ29fQmF0Wm9WalVzYkF5WWg4X0xaQmVVTkhpVktGMlRUS3h6UzVjSTBQbnpjODJDV1BESkRnaXUzNHd2QjRrUdIBa0FVX3lxTE95Sy1INF9HRlk2NER4aFhtT1Zycng0SWpVXzJYbGlzNVByTWF5amdScXNacXlOdTBDQ0lzLWVMZzQ1RzFwOVZZbDZHVjd2OGJHTHBvY3hpZVlTNHUtdWFaN2lfLWliRFVPb0dB?oc=5",
-      "resumo": "Estudo ou pedido preliminar noticiado por Estratégia Concursos envolvendo TJ BA. Fase inicial sem confirmação de edital ou calendário."
-    },
-    {
       "id": "b6f15473a7e6",
       "titulo": "Concurso TJ MS: previsão de 600 vagas para CR; saiba mais!",
       "orgao": "TJ MS",
@@ -229,6 +242,19 @@
       "data_publicacao": "2026-11-30T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9CUEFpU2J2Z044UjVKbzJWRFNEVWtEcXBJTEd3cnM1LUtNTUJvM1l4WEZFbDIyUVBVcFkwS2dkanRvWWhUN2k2VkhmdjVaYkdiSUxsczF6Q3Q2d2xJeHA4NVVqbjbSAWpBVV95cUxOUWYtMjdKWGpSdlV0MU52UURkT09HajVIcnJnMVZvbTdVSG4tVUpCaXY0REJIeDJCY1FSb2dndlZRYkdGbjN3QXVuZjJpTFUyOUxfTUtXQ05jQkxObFp0QkRiRlV1alBRbEZB?oc=5",
       "resumo": "Previsão de novo certame envolvendo TJMG, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
+    },
+    {
+      "id": "3c9b06b8d579",
+      "titulo": "Concurso TJ MG tem previsão de banca no 1º semestre de 2027",
+      "orgao": "TJ MG",
+      "fonte": "Qconcursos Folha Dirigida",
+      "uf": "MG",
+      "cidade": "",
+      "estagio": "Previsto",
+      "janela_estimada": "6 a 12 meses",
+      "data_publicacao": "2026-11-30T05:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTHFPeXZJa3g4c3ZlcXJFVkF5ei1BUW1nMVNuZnFYSDNUZ0FYTFVjZFFHVHRzcHdEQmpPZVBGUjA0U0xxZTcwejJLTFEwX0l1UnVLMVc4aWNxNmNNREQ5SVU0bnN0V19LTkkza0d5RTdtYnlwWjRTWFZQZkZkMFVpUk5ISQ?oc=5",
+      "resumo": "Previsão de novo certame envolvendo TJ MG, divulgada por Qconcursos Folha Dirigida. Não há edital publicado nem garantia de data."
     },
     {
       "id": "4f288a142730",
@@ -645,19 +671,6 @@
       "data_publicacao": "2026-09-08T04:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51R0IyQVNiLU0tWWo1RVRINk5DYWhWTUQ5UUJBLWNTSEJOcHM3TEc0SlRmMTBhX1o1dEdJc09jcmJVREl6c2ZLZDNTc3dlbWJNWTYxZUswdmtOLTNhZjA5a3NqUHJPVnJNZS1BNExnTlVuQzQ?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Nova Concursos para TJ RS. O edital ainda não foi lançado; acompanhe pela fonte original."
-    },
-    {
-      "id": "191f3c5d1805",
-      "titulo": "Concurso TJ PI: novo edital em 2027 com 25 vagas!",
-      "orgao": "TJ PI",
-      "fonte": "Estratégia Concursos",
-      "uf": "PI",
-      "cidade": "",
-      "estagio": "Previsto",
-      "janela_estimada": "6 a 12 meses",
-      "data_publicacao": "2026-08-31T04:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9zeExscW5yQzBKNHRMeV9JTTBwMjNHbXVuQ0cxZzJZNE1WUWE0ODhqdzZqNXlLNUsxalNFN19tdXNXSHQtOXByQjNkcy1Ua2NFU3FLR2V6SDZLVWxRazlGNUdhMXVyUdIBa0FVX3lxTFBNZDZMZjJLQ2xaT2JYVmMxVDZvdDhfRjZHSmpXQV9VNUFHc3l3bE1lRlB0NFc1MllfbjRDQVBGWWphUTNmQWdXa1RjeUY1QUdPUWhUQzhjM1J0cmtfQld0TWRvX1hSbXgwZVV3?oc=5",
-      "resumo": "Previsão de novo certame envolvendo TJ PI, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
     }
   ]
 }
