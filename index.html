@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PsicoVagas BR — Mural de Editais e Vagas de Psicologia</title>
+  <title>PsicoVagas BR — Mural de Editais, Radar e Pós-Graduação em Psicologia</title>
   <meta
     name="description"
-    content="Mural diário de concursos públicos, processos seletivos, vagas abertas e radar de editais previstos de Psicologia em todo o Brasil."
+    content="Mural diário de concursos públicos, processos seletivos, vagas abertas, radar de editais previstos e seleções de Mestrado e Doutorado em Psicologia no Brasil."
   />
   <meta name="theme-color" content="#F6F4EF" />
 
@@ -130,7 +130,7 @@
           </h1>
         </a>
         <p class="mt-2.5 text-sm sm:text-[15px] text-muted dark:text-graphite-muted max-w-xl leading-snug">
-          Concursos públicos, processos seletivos, residências e vagas de emprego em Psicologia no Brasil, atualizados diariamente.
+          Concursos públicos, processos seletivos, vagas de emprego, radar pré-edital e pós-graduação em Psicologia no Brasil.
         </p>
       </div>
 
@@ -192,6 +192,19 @@
       >
         <span>Radar (Previstos / Possíveis)</span>
         <span id="tab-count-radar" class="section-tab-count">—</span>
+      </button>
+
+      <button
+        id="tab-btn-pos"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-pos"
+        data-main-tab="pos"
+        class="section-tab"
+      >
+        <span>Mestrado &amp; Doutorado</span>
+        <span id="tab-count-pos" class="section-tab-count">—</span>
       </button>
     </nav>
   </header>
@@ -611,6 +624,200 @@
         </button>
       </div>
     </div>
+
+    <!-- ====================================================================== -->
+    <!-- ABA 3: MESTRADO & DOUTORADO                                            -->
+    <!-- ====================================================================== -->
+    <div id="panel-pos" class="hidden" role="tabpanel" aria-labelledby="tab-btn-pos">
+      <!-- Nota editorial discreta de pós-graduação stricto sensu -->
+      <div class="border border-rule dark:border-graphite-border border-l-2 border-l-royal dark:border-l-royal-light bg-surface dark:bg-graphite-surface rounded-sm px-4 py-3 mb-5">
+        <p class="text-[13.5px] sm:text-sm text-muted dark:text-graphite-muted leading-relaxed">
+          <strong class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink dark:text-graphite-ink mr-2">Pós-Graduação Stricto Sensu:</strong>
+          Editais, seleções e notícias de programas de Mestrado e Doutorado em Psicologia (e áreas afins) pelo Brasil, destacando informações sobre bolsa.
+        </p>
+      </div>
+
+      <!-- Faixa de Filtros: Busca, UF, Bolsa e Nível -->
+      <section
+        aria-label="Filtros de Mestrado e Doutorado"
+        class="border border-rule dark:border-graphite-border bg-surface dark:bg-graphite-surface rounded-sm mb-6"
+      >
+        <!-- Linha 1: Palavra-chave, UF e Bolsa -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-px bg-rule dark:bg-graphite-border">
+          <div class="sm:col-span-2 lg:col-span-6 bg-white dark:bg-graphite-card relative flex items-center">
+            <label for="pos-search-input" class="sr-only">Buscar em Mestrado e Doutorado</label>
+            <span class="pl-3.5 pr-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted select-none shrink-0">
+              Busca
+            </span>
+            <input
+              id="pos-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder='UFBA, USP, UFRB, social, clínica, CAPES, saúde mental...'
+              class="w-full py-3 pr-9 bg-transparent text-sm text-ink dark:text-graphite-ink placeholder:text-muted/70 dark:placeholder:text-graphite-muted/70 focus:outline-none"
+            />
+            <button
+              id="pos-clear-search-btn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 font-mono text-xs text-muted hover:text-ink dark:hover:text-graphite-ink"
+              aria-label="Limpar busca de pós-graduação"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="lg:col-span-3 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="pos-filter-uf"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              UF
+            </label>
+            <select
+              id="pos-filter-uf"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
+            >
+              <option value="TODOS">Todos os estados</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3 bg-white dark:bg-graphite-card flex items-center px-3.5">
+            <label
+              for="pos-filter-bolsa"
+              class="font-mono text-[11px] uppercase tracking-[0.06em] text-muted dark:text-graphite-muted mr-2 shrink-0"
+            >
+              Bolsa
+            </label>
+            <select
+              id="pos-filter-bolsa"
+              class="editorial-select w-full py-3 bg-transparent text-sm font-medium text-ink dark:text-graphite-ink focus:outline-none cursor-pointer"
+            >
+              <option value="TODOS">Todos</option>
+              <option value="Com bolsa">Com bolsa</option>
+              <option value="Sem bolsa">Sem bolsa</option>
+              <option value="Não informado">Não informado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Linha 2: Nível (abas retangulares monoespaçadas) + Limpar filtros -->
+        <div class="border-t border-rule dark:border-graphite-border px-3.5 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            id="pos-level-chips"
+            class="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filtrar por nível"
+          >
+            <button type="button" data-level="TODOS" class="type-tab active">
+              Todos <span class="tab-count" data-count-level="TODOS">0</span>
+            </button>
+            <button type="button" data-level="Mestrado" class="type-tab">
+              Mestrado <span class="tab-count" data-count-level="Mestrado">0</span>
+            </button>
+            <button type="button" data-level="Doutorado" class="type-tab">
+              Doutorado <span class="tab-count" data-count-level="Doutorado">0</span>
+            </button>
+            <button type="button" data-level="Mestrado e Doutorado" class="type-tab">
+              Mestrado e Doutorado <span class="tab-count" data-count-level="Mestrado e Doutorado">0</span>
+            </button>
+            <button type="button" data-level="Mestrado Profissional" class="type-tab">
+              Mestrado Profissional <span class="tab-count" data-count-level="Mestrado Profissional">0</span>
+            </button>
+          </div>
+
+          <button
+            id="pos-btn-reset"
+            type="button"
+            class="hidden font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-royal dark:text-royal-light hover:underline cursor-pointer shrink-0 self-start lg:self-auto"
+          >
+            Limpar filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- Barra de status de Pós-Graduação -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-rule dark:border-graphite-border">
+        <p id="pos-results-summary" class="font-mono text-xs uppercase tracking-[0.06em] text-muted dark:text-graphite-muted">
+          Carregando seleções...
+        </p>
+        <div id="pos-active-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Carregamento -->
+      <section id="pos-loading-state" class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Carregando seleções de pós-graduação">
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+        <div class="skeleton-editorial"></div>
+      </section>
+
+      <!-- Erro -->
+      <section
+        id="pos-error-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-6 sm:p-8 text-center"
+        role="alert"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9A3412] dark:text-[#FCA5A5] mb-2">
+          Falha na leitura de Pós-Graduação
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Não foi possível carregar as seleções de Mestrado e Doutorado
+        </h2>
+        <p id="pos-error-message" class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-lg mx-auto leading-relaxed">
+          Verifique se o arquivo <code>data/pos.json</code> existe e tente novamente.
+        </p>
+        <button
+          id="pos-btn-retry"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-ink dark:border-graphite-ink bg-ink dark:bg-graphite-ink text-paper dark:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] hover:bg-royal hover:border-royal dark:hover:bg-royal-light dark:hover:border-royal-light transition-colors cursor-pointer"
+        >
+          Tentar novamente
+        </button>
+      </section>
+
+      <!-- Vazio -->
+      <section
+        id="pos-empty-state"
+        class="hidden border border-rule dark:border-graphite-border bg-white dark:bg-graphite-card rounded-sm p-8 sm:p-10 text-center"
+      >
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted dark:text-graphite-muted mb-2">
+          Nenhuma seleção correspondente
+        </p>
+        <h2 class="font-serif text-2xl font-medium text-ink dark:text-graphite-ink">
+          Nenhum programa encontrado com esses filtros
+        </h2>
+        <p class="mt-2 text-sm text-muted dark:text-graphite-muted max-w-md mx-auto">
+          Tente selecionar "Todos os estados", limpar o nível ou o status de bolsa, ou buscar outra palavra-chave.
+        </p>
+        <button
+          id="pos-btn-empty-reset"
+          type="button"
+          class="mt-5 inline-flex items-center px-4 py-2 border border-royal dark:border-royal-light text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg font-mono text-xs uppercase tracking-[0.06em] font-semibold transition-colors cursor-pointer"
+        >
+          Limpar filtros de Pós
+        </button>
+      </section>
+
+      <!-- Grade editorial de Mestrado & Doutorado -->
+      <section
+        id="pos-grid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-4"
+        aria-live="polite"
+        aria-label="Lista de seleções de Mestrado e Doutorado em Psicologia"
+      ></section>
+
+      <!-- Carregar mais -->
+      <div id="pos-load-more-wrapper" class="hidden mt-8 text-center">
+        <button
+          id="pos-btn-load-more"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 border border-ink dark:border-graphite-ink bg-white dark:bg-graphite-card text-ink dark:text-graphite-ink hover:border-royal hover:text-royal dark:hover:border-royal-light dark:hover:text-royal-light font-mono text-xs uppercase tracking-[0.07em] font-semibold transition-colors cursor-pointer rounded-sm"
+        >
+          <span>Carregar mais seleções</span>
+          <span id="pos-load-more-remaining" class="text-muted dark:text-graphite-muted font-normal"></span>
+        </button>
+      </div>
+    </div>
   </main>
 
   <!-- Rodapé editorial -->
@@ -626,7 +833,7 @@
         </span>
       </div>
       <p class="text-xs text-muted dark:text-graphite-muted max-w-md sm:text-right leading-relaxed">
-        As oportunidades e sinais pré-edital são indexados automaticamente de fontes públicas. Confirme prazos, requisitos e editais diretamente no órgão responsável.
+        Editais, sinais pré-edital e seleções de pós-graduação são indexados automaticamente de fontes públicas. Confirme prazos e regras diretamente na instituição responsável.
       </p>
     </div>
   </footer>

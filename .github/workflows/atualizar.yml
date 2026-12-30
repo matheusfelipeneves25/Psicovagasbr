@@ -1,4 +1,4 @@
-name: Atualizar Vagas e Radar Diariamente
+name: Atualizar Vagas, Radar e Pós-Graduação Diariamente
 
 on:
   schedule:
@@ -28,14 +28,17 @@ jobs:
       - name: Coletar sinais do Radar (previstos/possíveis) via Google News RSS
         run: python scraper/atualizar_futuras.py
 
-      - name: Salvar atualizações em data/vagas.json e data/futuras.json
+      - name: Coletar seleções de Mestrado e Doutorado via Google News RSS
+        run: python scraper/atualizar_pos.py
+
+      - name: Salvar atualizações em data/vagas.json, data/futuras.json e data/pos.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/vagas.json data/futuras.json
+          git add data/vagas.json data/futuras.json data/pos.json
           if git diff --staged --quiet; then
-            echo "Nenhuma alteração em data/vagas.json ou data/futuras.json."
+            echo "Nenhuma alteração em data/vagas.json, data/futuras.json ou data/pos.json."
           else
-            git commit -m "chore: atualizar vagas e radar de psicologia ($(date -u +'%Y-%m-%d'))"
+            git commit -m "chore: atualizar vagas, radar e pos-graduacao ($(date -u +'%Y-%m-%d'))"
             git push
           fi

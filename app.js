@@ -1,8 +1,9 @@
 /**
  * PsicoVagas BR — Lógica do frontend (JavaScript puro)
- * Gerencia as duas abas editoriais:
+ * Gerencia as três abas editoriais:
  *   1. Vagas Abertas (data/vagas.json)
  *   2. Radar — Previstos / Possíveis (data/futuras.json)
+ *   3. Mestrado & Doutorado (data/pos.json)
  */
 
 (function () {
@@ -10,6 +11,7 @@
 
   const DATA_URL = "data/vagas.json";
   const RADAR_DATA_URL = "data/futuras.json";
+  const POS_DATA_URL = "data/pos.json";
   const STORAGE_THEME_KEY = "psicovagas_theme";
   const STORAGE_SAVED_KEY = "psicovagas_saved_ids";
   const NEW_THRESHOLD_MS = 48 * 60 * 60 * 1000; // 48 horas
@@ -53,6 +55,12 @@
     "Rumor / Em estudo": "stage-rumor",
   };
 
+  const POS_BOLSA_CLASSES = {
+    "Com bolsa": "bolsa-com",
+    "Sem bolsa": "bolsa-sem",
+    "Não informado": "bolsa-nd",
+  };
+
   // Padrões explícitos para sinalizar carimbo "ENCERRADA" caso não haja flag booleana no JSON
   const CLOSED_TITLE_PATTERNS = [
     /\binscricoes\s+encerradas\b/,
@@ -65,9 +73,9 @@
     /\bhomologacao\b/,
   ];
 
-  // Estado global: aba ativa + Vagas Abertas + Radar
+  // Estado global: aba ativa + Vagas Abertas + Radar + Mestrado & Doutorado
   const state = {
-    activeTab: "abertas", // "abertas" | "radar"
+    activeTab: "abertas", // "abertas" | "radar" | "pos"
 
     // Vagas Abertas
     allJobs: [],
@@ -87,11 +95,20 @@
     radarAll: [],
     radarFiltered: [],
     radarLastUpdated: null,
-    radarLoaded: false,
     radarUf: "TODOS",
     radarStage: "TODOS",
     radarQuery: "",
     radarVisibleCount: PAGE_SIZE,
+
+    // Mestrado & Doutorado
+    posAll: [],
+    posFiltered: [],
+    posLastUpdated: null,
+    posUf: "TODOS",
+    posLevel: "TODOS",
+    posBolsa: "TODOS",
+    posQuery: "",
+    posVisibleCount: PAGE_SIZE,
   };
 
   const dom = {
@@ -108,10 +125,13 @@
     statLastUpdated: document.getElementById("stat-last-updated"),
     tabBtnAbertas: document.getElementById("tab-btn-abertas"),
     tabBtnRadar: document.getElementById("tab-btn-radar"),
+    tabBtnPos: document.getElementById("tab-btn-pos"),
     tabCountAbertas: document.getElementById("tab-count-abertas"),
     tabCountRadar: document.getElementById("tab-count-radar"),
+    tabCountPos: document.getElementById("tab-count-pos"),
     panelAbertas: document.getElementById("panel-abertas"),
     panelRadar: document.getElementById("panel-radar"),
+    panelPos: document.getElementById("panel-pos"),
 
     // Controles Vagas Abertas
     searchInput: document.getElementById("search-input"),
@@ -154,6 +174,26 @@
     radarBtnLoadMore: document.getElementById("radar-btn-load-more"),
     radarLoadMoreRemaining: document.getElementById("radar-load-more-remaining"),
 
+    // Controles Mestrado & Doutorado
+    posSearchInput: document.getElementById("pos-search-input"),
+    posClearSearchBtn: document.getElementById("pos-clear-search-btn"),
+    posFilterUf: document.getElementById("pos-filter-uf"),
+    posFilterBolsa: document.getElementById("pos-filter-bolsa"),
+    posLevelChips: document.getElementById("pos-level-chips"),
+    posBtnReset: document.getElementById("pos-btn-reset"),
+    posResultsSummary: document.getElementById("pos-results-summary"),
+    posActivePills: document.getElementById("pos-active-pills"),
+    posLoadingState: document.getElementById("pos-loading-state"),
+    posErrorState: document.getElementById("pos-error-state"),
+    posErrorMessage: document.getElementById("pos-error-message"),
+    posBtnRetry: document.getElementById("pos-btn-retry"),
+    posEmptyState: document.getElementById("pos-empty-state"),
+    posBtnEmptyReset: document.getElementById("pos-btn-empty-reset"),
+    posGrid: document.getElementById("pos-grid"),
+    posLoadMoreWrapper: document.getElementById("pos-load-more-wrapper"),
+    posBtnLoadMore: document.getElementById("pos-btn-load-more"),
+    posLoadMoreRemaining: document.getElementById("pos-load-more-remaining"),
+
     // Utilitários
     btnBackTop: document.getElementById("btn-back-top"),
     toast: document.getElementById("toast"),
@@ -195,7 +235,11 @@
 
   function parseDateSafe(iso) {
     if (!iso) return null;
-    const d = new Date(iso);
+    // Evita deslocamento de fuso em datas puras "YYYY-MM-DD"
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(String(iso).trim())
+      ? `${String(iso).trim()}T12:00:00-03:00`
+      : iso;
+    const d = new Date(normalized);
     return Number.isNaN(d.getTime()) ? null : d;
   }
 
@@ -267,11 +311,19 @@
     return found ? found[1] : "";
   }
 
-  function formatLocationParts(job) {
-    const cidade = (job.cidade || "").trim();
-    const ufRaw = (job.uf || "").trim();
+  function normalizeSimpleUfKey(rawUf) {
+    const clean = String(rawUf || "").trim();
+    const upper = clean.toUpperCase();
+    if (!clean || upper === "INDEFINIDA") return "INDEFINIDA";
+    if (upper === "NACIONAL") return "NACIONAL";
+    return upper;
+  }
+
+  function formatLocationParts(item) {
+    const cidade = (item.cidade || "").trim();
+    const ufRaw = (item.uf || "").trim();
     const ufUpper = ufRaw.toUpperCase();
-    const estado = (job.estado || "").trim() || getStateNameByUf(ufUpper);
+    const estado = (item.estado || "").trim() || getStateNameByUf(ufUpper);
 
     if (ufUpper === "NACIONAL") {
       return {
@@ -294,8 +346,8 @@
     return { ufCode: ufUpper, place: "" };
   }
 
-  function formatLocationPlain(job) {
-    const { ufCode, place } = formatLocationParts(job);
+  function formatLocationPlain(item) {
+    const { ufCode, place } = formatLocationParts(item);
     return place ? `${place} (${ufCode})` : ufCode;
   }
 
@@ -340,20 +392,25 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* Abas principais (Vagas Abertas / Radar)                                    */
+  /* Abas principais (Vagas Abertas / Radar / Mestrado & Doutorado)             */
   /* -------------------------------------------------------------------------- */
 
   function switchMainTab(tabName) {
-    state.activeTab = tabName === "radar" ? "radar" : "abertas";
-    const isRadar = state.activeTab === "radar";
+    const valid = tabName === "radar" || tabName === "pos" ? tabName : "abertas";
+    state.activeTab = valid;
 
-    dom.tabBtnAbertas.classList.toggle("active", !isRadar);
-    dom.tabBtnAbertas.setAttribute("aria-selected", String(!isRadar));
-    dom.tabBtnRadar.classList.toggle("active", isRadar);
-    dom.tabBtnRadar.setAttribute("aria-selected", String(isRadar));
+    const tabs = [
+      { key: "abertas", btn: dom.tabBtnAbertas, panel: dom.panelAbertas },
+      { key: "radar", btn: dom.tabBtnRadar, panel: dom.panelRadar },
+      { key: "pos", btn: dom.tabBtnPos, panel: dom.panelPos },
+    ];
 
-    dom.panelAbertas.classList.toggle("hidden", isRadar);
-    dom.panelRadar.classList.toggle("hidden", !isRadar);
+    for (const t of tabs) {
+      const active = t.key === valid;
+      t.btn.classList.toggle("active", active);
+      t.btn.setAttribute("aria-selected", String(active));
+      t.panel.classList.toggle("hidden", !active);
+    }
 
     renderMastheadStats();
     syncFiltersToUrl();
@@ -361,6 +418,7 @@
 
   function renderMastheadStats() {
     const nowMs = Date.now();
+
     if (state.activeTab === "radar") {
       const totalAll = state.radarAll.length;
       const totalFiltered = state.radarFiltered.length;
@@ -372,6 +430,23 @@
         totalFiltered === 1 ? " sinal no radar" : " sinais no radar";
       dom.statLastUpdated.textContent = formatDateTimePtBR(
         state.radarLastUpdated || state.lastUpdated
+      );
+      dom.statNewDivider.classList.add("hidden");
+      dom.statNewBtn.classList.add("hidden");
+      return;
+    }
+
+    if (state.activeTab === "pos") {
+      const totalAll = state.posAll.length;
+      const totalFiltered = state.posFiltered.length;
+
+      dom.statTotalFiltered.textContent = String(totalFiltered);
+      dom.statTotalAll.textContent =
+        totalFiltered !== totalAll ? ` de ${totalAll}` : "";
+      dom.statTotalLabel.textContent =
+        totalFiltered === 1 ? " seleção de pós" : " seleções de pós";
+      dom.statLastUpdated.textContent = formatDateTimePtBR(
+        state.posLastUpdated || state.lastUpdated
       );
       dom.statNewDivider.classList.add("hidden");
       dom.statNewBtn.classList.add("hidden");
@@ -400,18 +475,27 @@
   function readFiltersFromUrl() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("aba") === "radar") state.activeTab = "radar";
-      // Filtros de Vagas Abertas
+      const aba = params.get("aba");
+      if (aba === "radar" || aba === "pos") state.activeTab = aba;
+
+      // Vagas Abertas
       if (params.get("uf")) state.uf = params.get("uf");
       if (params.get("cidade")) state.cidade = params.get("cidade");
       if (params.get("tipo")) state.tipo = params.get("tipo");
       if (params.get("q")) state.query = params.get("q");
       if (params.get("ordem")) state.sort = params.get("ordem");
       if (params.get("novas") === "1") state.onlyNew = true;
-      // Filtros do Radar
+
+      // Radar
       if (params.get("ruf")) state.radarUf = params.get("ruf");
       if (params.get("estagio")) state.radarStage = params.get("estagio");
       if (params.get("rq")) state.radarQuery = params.get("rq");
+
+      // Mestrado & Doutorado
+      if (params.get("puf")) state.posUf = params.get("puf");
+      if (params.get("nivel")) state.posLevel = params.get("nivel");
+      if (params.get("bolsa")) state.posBolsa = params.get("bolsa");
+      if (params.get("pq")) state.posQuery = params.get("pq");
     } catch (_) {}
   }
 
@@ -424,6 +508,12 @@
         if (state.radarUf !== "TODOS") params.set("ruf", state.radarUf);
         if (state.radarStage !== "TODOS") params.set("estagio", state.radarStage);
         if (state.radarQuery.trim()) params.set("rq", state.radarQuery.trim());
+      } else if (state.activeTab === "pos") {
+        params.set("aba", "pos");
+        if (state.posUf !== "TODOS") params.set("puf", state.posUf);
+        if (state.posLevel !== "TODOS") params.set("nivel", state.posLevel);
+        if (state.posBolsa !== "TODOS") params.set("bolsa", state.posBolsa);
+        if (state.posQuery.trim()) params.set("pq", state.posQuery.trim());
       } else {
         if (state.uf !== "TODOS") params.set("uf", state.uf);
         if (state.cidade !== "TODAS") params.set("cidade", state.cidade);
@@ -898,21 +988,13 @@
   /* ABA 2: RADAR (PREVISTOS / POSSÍVEIS) — Selects, Filtros e Renderização     */
   /* -------------------------------------------------------------------------- */
 
-  function normalizeRadarUfKey(rawUf) {
-    const clean = String(rawUf || "").trim();
-    const upper = clean.toUpperCase();
-    if (!clean || upper === "INDEFINIDA") return "INDEFINIDA";
-    if (upper === "NACIONAL") return "NACIONAL";
-    return upper;
-  }
-
-  function populateRadarUfSelect() {
+  function populateSimpleUfSelect(selectEl, items, currentValue) {
     const countsByUf = new Map();
     let nacionalCount = 0;
     let unknownCount = 0;
 
-    for (const item of state.radarAll) {
-      const ufKey = normalizeRadarUfKey(item.uf);
+    for (const item of items) {
+      const ufKey = normalizeSimpleUfKey(item.uf);
       if (ufKey === "NACIONAL") {
         nacionalCount++;
       } else if (ufKey === "INDEFINIDA") {
@@ -923,7 +1005,7 @@
     }
 
     const options = [
-      `<option value="TODOS">Todos os estados (${state.radarAll.length})</option>`,
+      `<option value="TODOS">Todos os estados (${items.length})</option>`,
     ];
 
     if (nacionalCount > 0) {
@@ -946,18 +1028,18 @@
       );
     }
 
-    dom.radarFilterUf.innerHTML = options.join("");
-
-    const exists = Array.from(dom.radarFilterUf.options).some(
-      (opt) => opt.value === state.radarUf
+    selectEl.innerHTML = options.join("");
+    const exists = Array.from(selectEl.options).some(
+      (opt) => opt.value === currentValue
     );
-    if (!exists) state.radarUf = "TODOS";
-    dom.radarFilterUf.value = state.radarUf;
+    const resolved = exists ? currentValue : "TODOS";
+    selectEl.value = resolved;
+    return resolved;
   }
 
   function matchesRadarFilters(item, { ignoreStage = false } = {}) {
     if (state.radarUf !== "TODOS") {
-      if (normalizeRadarUfKey(item.uf) !== state.radarUf) return false;
+      if (normalizeSimpleUfKey(item.uf) !== state.radarUf) return false;
     }
 
     if (!ignoreStage && state.radarStage !== "TODOS") {
@@ -1119,7 +1201,6 @@
     return `
       <article class="job-card group">
         <div>
-          <!-- Linha de catálogo: UF / Cidade à esquerda e Estágio em destaque sóbrio à direita -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-hairline dark:border-graphite-border">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
               <span class="font-semibold text-royal dark:text-royal-light">${escapeHtml(ufCode)}</span>
@@ -1134,7 +1215,6 @@
             <span class="stage-tag ${stageClass}">${escapeHtml(estagio)}</span>
           </div>
 
-          <!-- Título editorial -->
           <h2 class="font-serif text-[1.2rem] sm:text-[1.28rem] font-medium leading-[1.3] tracking-[-0.01em] text-ink dark:text-graphite-ink">
             <a
               href="${escapeHtml(url)}"
@@ -1146,7 +1226,6 @@
             </a>
           </h2>
 
-          <!-- Órgão / Fonte -->
           <p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted leading-snug">
             <strong class="font-medium text-ink dark:text-graphite-ink">${escapeHtml(orgao)}</strong>${
               showSeparateFonte
@@ -1157,14 +1236,12 @@
 
           ${resumoHtml}
 
-          <!-- Janela estimada em monoespaçada -->
           <div class="mt-3 pt-2.5 border-t border-hairline/70 dark:border-graphite-border/70 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
             <span class="text-muted dark:text-graphite-muted">Janela estimada:</span>
             <span class="font-semibold text-ink dark:text-graphite-ink">${escapeHtml(janela)}</span>
           </div>
         </div>
 
-        <!-- Rodapé seco: data da notícia + copiar link + botão "Ler na fonte →" -->
         <div class="mt-3.5 pt-3 border-t border-hairline dark:border-graphite-border flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted dark:text-graphite-muted">
             <time datetime="${escapeHtml(item.data_publicacao || "")}">
@@ -1230,7 +1307,335 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* Carregamento de dados (data/vagas.json e data/futuras.json)                */
+  /* ABA 3: MESTRADO & DOUTORADO — Filtros e Renderização                       */
+  /* -------------------------------------------------------------------------- */
+
+  function matchesPosFilters(
+    item,
+    { ignoreLevel = false, ignoreBolsa = false } = {}
+  ) {
+    if (state.posUf !== "TODOS") {
+      if (normalizeSimpleUfKey(item.uf) !== state.posUf) return false;
+    }
+
+    if (!ignoreLevel && state.posLevel !== "TODOS") {
+      if ((item.nivel || "") !== state.posLevel) return false;
+    }
+
+    if (!ignoreBolsa && state.posBolsa !== "TODOS") {
+      if ((item.bolsa || "Não informado") !== state.posBolsa) return false;
+    }
+
+    const normalizedQuery = normalizeText(state.posQuery);
+    if (normalizedQuery) {
+      const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+      const haystack = item._searchIndex;
+      for (const term of terms) {
+        if (!haystack.includes(term)) return false;
+      }
+    }
+
+    return true;
+  }
+
+  function updatePosFilterCounts() {
+    // Contadores de Nível
+    const levelCounts = {
+      TODOS: 0,
+      Mestrado: 0,
+      Doutorado: 0,
+      "Mestrado e Doutorado": 0,
+      "Mestrado Profissional": 0,
+    };
+    for (const item of state.posAll) {
+      if (!matchesPosFilters(item, { ignoreLevel: true })) continue;
+      levelCounts.TODOS++;
+      const lv = item.nivel || "Mestrado";
+      if (Object.prototype.hasOwnProperty.call(levelCounts, lv)) {
+        levelCounts[lv]++;
+      }
+    }
+    dom.posLevelChips.querySelectorAll("[data-count-level]").forEach((el) => {
+      const key = el.getAttribute("data-count-level");
+      el.textContent = `[${levelCounts[key] ?? 0}]`;
+    });
+
+    // Contadores no select de Bolsa
+    const bolsaCounts = {
+      TODOS: 0,
+      "Com bolsa": 0,
+      "Sem bolsa": 0,
+      "Não informado": 0,
+    };
+    for (const item of state.posAll) {
+      if (!matchesPosFilters(item, { ignoreBolsa: true })) continue;
+      bolsaCounts.TODOS++;
+      const b = item.bolsa || "Não informado";
+      if (Object.prototype.hasOwnProperty.call(bolsaCounts, b)) {
+        bolsaCounts[b]++;
+      }
+    }
+    dom.posFilterBolsa.innerHTML = [
+      `<option value="TODOS">Todos (${bolsaCounts.TODOS})</option>`,
+      `<option value="Com bolsa">Com bolsa (${bolsaCounts["Com bolsa"]})</option>`,
+      `<option value="Sem bolsa">Sem bolsa (${bolsaCounts["Sem bolsa"]})</option>`,
+      `<option value="Não informado">Não informado (${bolsaCounts["Não informado"]})</option>`,
+    ].join("");
+    dom.posFilterBolsa.value = state.posBolsa;
+  }
+
+  function applyPosFilters({ resetPagination = true } = {}) {
+    if (resetPagination) {
+      state.posVisibleCount = PAGE_SIZE;
+    }
+
+    updatePosFilterCounts();
+
+    const matched = state.posAll
+      .filter((item) => matchesPosFilters(item))
+      .sort((a, b) => b._pubMs - a._pubMs);
+
+    state.posFiltered = matched;
+    dom.tabCountPos.textContent = String(state.posAll.length);
+    syncPosControlsToState();
+    syncFiltersToUrl();
+    renderPosSummary();
+    renderMastheadStats();
+    renderPosActivePills();
+    renderPosList();
+  }
+
+  function syncPosControlsToState() {
+    dom.posSearchInput.value = state.posQuery;
+    dom.posClearSearchBtn.classList.toggle("hidden", !state.posQuery.trim());
+    dom.posFilterUf.value = state.posUf;
+    dom.posFilterBolsa.value = state.posBolsa;
+
+    dom.posLevelChips.querySelectorAll(".type-tab").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-level") === state.posLevel;
+      btn.classList.toggle("active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    const hasActive =
+      state.posUf !== "TODOS" ||
+      state.posLevel !== "TODOS" ||
+      state.posBolsa !== "TODOS" ||
+      Boolean(state.posQuery.trim());
+    dom.posBtnReset.classList.toggle("hidden", !hasActive);
+  }
+
+  function renderPosSummary() {
+    const totalAll = state.posAll.length;
+    const totalFiltered = state.posFiltered.length;
+
+    if (totalFiltered === 0) {
+      dom.posResultsSummary.textContent = "0 seleções encontradas";
+    } else if (totalFiltered === totalAll) {
+      dom.posResultsSummary.textContent =
+        totalFiltered === 1
+          ? "1 seleção de pós-graduação indexada"
+          : `${totalFiltered} seleções de pós-graduação indexadas`;
+    } else {
+      dom.posResultsSummary.textContent = `Exibindo ${totalFiltered} de ${totalAll} seleções`;
+    }
+  }
+
+  function renderPosActivePills() {
+    const pills = [];
+
+    if (state.posUf !== "TODOS") {
+      const label =
+        state.posUf === "NACIONAL"
+          ? "UF: NACIONAL"
+          : state.posUf === "INDEFINIDA"
+          ? "ABRANGÊNCIA INDEFINIDA"
+          : `UF: ${state.posUf}`;
+      pills.push({ key: "uf", label });
+    }
+    if (state.posLevel !== "TODOS") {
+      pills.push({ key: "level", label: state.posLevel });
+    }
+    if (state.posBolsa !== "TODOS") {
+      pills.push({ key: "bolsa", label: state.posBolsa });
+    }
+    if (state.posQuery.trim()) {
+      pills.push({ key: "query", label: `"${state.posQuery.trim()}"` });
+    }
+
+    dom.posActivePills.innerHTML = pills
+      .map(
+        (pill) => `
+        <button
+          type="button"
+          data-remove-pos-filter="${pill.key}"
+          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] border border-royal/40 dark:border-royal-light/40 bg-white dark:bg-graphite-card font-mono text-[10px] uppercase tracking-[0.06em] text-royal dark:text-royal-light hover:bg-royal hover:text-white dark:hover:bg-royal-light dark:hover:text-graphite-bg transition-colors cursor-pointer"
+          title="Remover filtro"
+        >
+          <span>${escapeHtml(pill.label)}</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      `
+      )
+      .join("");
+  }
+
+  function buildPosCardHtml(item) {
+    const nivel = item.nivel || "Mestrado";
+    const bolsa = item.bolsa || "Não informado";
+    const bolsaClass = POS_BOLSA_CLASSES[bolsa] || "bolsa-nd";
+
+    const { ufCode, place } = formatLocationParts(item);
+    const instituicao =
+      (item.instituicao || "").trim() || (item.fonte || "Instituição não informada");
+    const fonte = (item.fonte || "").trim();
+    const showSeparateFonte =
+      fonte && normalizeText(fonte) !== normalizeText(instituicao);
+
+    const dateFormatted = formatDateShort(item.data_publicacao);
+    const relativeLabel = formatRelativeTime(item.data_publicacao);
+    const url = safeUrl(item.link);
+
+    const resumoHtml = item.resumo
+      ? `<p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted line-clamp-3 leading-relaxed">${escapeHtml(
+          item.resumo
+        )}</p>`
+      : "";
+
+    let deadlineHtml = "";
+    if (item.data_encerramento) {
+      const endDate = parseDateSafe(item.data_encerramento);
+      const isPast = endDate !== null && endDate.getTime() < Date.now() - 86400000;
+      deadlineHtml = `
+        <div class="mt-3 pt-2.5 border-t border-hairline/70 dark:border-graphite-border/70 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
+          <span class="text-muted dark:text-graphite-muted">Inscrições até:</span>
+          <span class="font-semibold ${
+            isPast
+              ? "text-muted dark:text-graphite-muted line-through"
+              : "text-ink dark:text-graphite-ink"
+          }">${escapeHtml(formatDateShort(item.data_encerramento))}</span>
+          ${
+            isPast
+              ? `<span class="stamp-closed">Prazo encerrado</span>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    return `
+      <article class="job-card group">
+        <div>
+          <!-- Linha de catálogo: UF / Cidade e as duas tags sóbrias (Nível + Bolsa) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-hairline dark:border-graphite-border">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.06em]">
+              <span class="font-semibold text-royal dark:text-royal-light">${escapeHtml(ufCode)}</span>
+              ${
+                place
+                  ? `<span class="text-rule dark:text-graphite-border" aria-hidden="true">/</span>
+                     <span class="text-ink dark:text-graphite-ink font-medium">${escapeHtml(place)}</span>`
+                  : ""
+              }
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span class="pos-tag pos-nivel">${escapeHtml(nivel)}</span>
+              <span class="pos-tag ${bolsaClass}">${escapeHtml(bolsa)}</span>
+            </div>
+          </div>
+
+          <!-- Título em serifada editorial -->
+          <h2 class="font-serif text-[1.2rem] sm:text-[1.28rem] font-medium leading-[1.3] tracking-[-0.01em] text-ink dark:text-graphite-ink">
+            <a
+              href="${escapeHtml(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-royal dark:hover:text-royal-light hover:underline decoration-1 underline-offset-4 transition-colors"
+            >
+              ${escapeHtml(item.titulo)}
+            </a>
+          </h2>
+
+          <!-- Instituição e Fonte -->
+          <p class="mt-2.5 text-[13.5px] text-muted dark:text-graphite-muted leading-snug">
+            <strong class="font-medium text-ink dark:text-graphite-ink">${escapeHtml(instituicao)}</strong>${
+              showSeparateFonte
+                ? ` <span class="text-rule dark:text-graphite-border mx-1">·</span> <span>${escapeHtml(fonte)}</span>`
+                : ""
+            }
+          </p>
+
+          ${resumoHtml}
+          ${deadlineHtml}
+        </div>
+
+        <!-- Rodapé seco: data + copiar link + botão "Acessar edital / notícia →" -->
+        <div class="mt-3.5 pt-3 border-t border-hairline dark:border-graphite-border flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted dark:text-graphite-muted">
+            <time datetime="${escapeHtml(item.data_publicacao || "")}">
+              ${escapeHtml(dateFormatted)}${
+                relativeLabel ? ` · ${escapeHtml(relativeLabel)}` : ""
+              }
+            </time>
+
+            <span class="text-rule dark:text-graphite-border" aria-hidden="true">|</span>
+
+            <button
+              type="button"
+              data-pos-action="share"
+              data-id="${escapeHtml(item.id)}"
+              class="hover:text-royal dark:hover:text-royal-light transition-colors cursor-pointer"
+              aria-label="Copiar link do edital ou notícia"
+            >
+              Link
+            </button>
+          </div>
+
+          <a
+            href="${escapeHtml(url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[13.5px] font-semibold text-royal dark:text-royal-light hover:text-royal-hover hover:underline decoration-1 underline-offset-4 transition-colors shrink-0"
+          >
+            <span>Acessar edital / notícia</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPosList() {
+    const total = state.posFiltered.length;
+
+    dom.posLoadingState.classList.add("hidden");
+    dom.posErrorState.classList.add("hidden");
+
+    if (total === 0) {
+      dom.posGrid.innerHTML = "";
+      dom.posEmptyState.classList.remove("hidden");
+      dom.posLoadMoreWrapper.classList.add("hidden");
+      return;
+    }
+
+    dom.posEmptyState.classList.add("hidden");
+
+    const slice = state.posFiltered.slice(0, state.posVisibleCount);
+    dom.posGrid.innerHTML = slice.map((item) => buildPosCardHtml(item)).join("");
+
+    const remaining = total - slice.length;
+    if (remaining > 0) {
+      dom.posLoadMoreWrapper.classList.remove("hidden");
+      dom.posLoadMoreRemaining.textContent = `(${remaining} restante${
+        remaining > 1 ? "s" : ""
+      })`;
+    } else {
+      dom.posLoadMoreWrapper.classList.add("hidden");
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /* Carregamento de dados (vagas.json, futuras.json e pos.json)                */
   /* -------------------------------------------------------------------------- */
 
   async function loadJobsData() {
@@ -1306,10 +1711,9 @@
       const rawItems = Array.isArray(payload.futuras) ? payload.futuras : [];
 
       state.radarLastUpdated = payload.atualizado_em || null;
-      state.radarLoaded = true;
       state.radarAll = rawItems.map((item) => {
         const pubDate = parseDateSafe(item.data_publicacao);
-        const ufUpper = normalizeRadarUfKey(item.uf);
+        const ufUpper = normalizeSimpleUfKey(item.uf);
         const stateName = getStateNameByUf(ufUpper);
         return {
           ...item,
@@ -1330,7 +1734,11 @@
         };
       });
 
-      populateRadarUfSelect();
+      state.radarUf = populateSimpleUfSelect(
+        dom.radarFilterUf,
+        state.radarAll,
+        state.radarUf
+      );
       applyRadarFilters();
     } catch (err) {
       dom.radarLoadingState.classList.add("hidden");
@@ -1341,6 +1749,64 @@
         : `Não foi possível ler data/futuras.json (${err.message}). Execute o script scraper/atualizar_futuras.py e recarregue a página.`;
       dom.tabCountRadar.textContent = "0";
       dom.radarResultsSummary.textContent = "Erro ao carregar radar";
+    }
+  }
+
+  async function loadPosData() {
+    dom.posLoadingState.classList.remove("hidden");
+    dom.posErrorState.classList.add("hidden");
+    dom.posEmptyState.classList.add("hidden");
+    dom.posGrid.innerHTML = "";
+
+    try {
+      const response = await fetch(`${POS_DATA_URL}?v=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ao carregar ${POS_DATA_URL}`);
+      }
+      const payload = await response.json();
+      const rawItems = Array.isArray(payload.pos) ? payload.pos : [];
+
+      state.posLastUpdated = payload.atualizado_em || null;
+      state.posAll = rawItems.map((item) => {
+        const pubDate = parseDateSafe(item.data_publicacao);
+        const ufUpper = normalizeSimpleUfKey(item.uf);
+        const stateName = getStateNameByUf(ufUpper);
+        return {
+          ...item,
+          _pubMs: pubDate ? pubDate.getTime() : 0,
+          _searchIndex: normalizeText(
+            [
+              item.titulo,
+              item.instituicao,
+              item.fonte,
+              item.uf,
+              stateName,
+              item.cidade,
+              item.nivel,
+              item.bolsa,
+              item.resumo,
+            ].join(" ")
+          ),
+        };
+      });
+
+      state.posUf = populateSimpleUfSelect(
+        dom.posFilterUf,
+        state.posAll,
+        state.posUf
+      );
+      applyPosFilters();
+    } catch (err) {
+      dom.posLoadingState.classList.add("hidden");
+      dom.posErrorState.classList.remove("hidden");
+      const isFileProtocol = window.location.protocol === "file:";
+      dom.posErrorMessage.textContent = isFileProtocol
+        ? "Você abriu o arquivo diretamente pelo navegador (file://), o que bloqueia a leitura de data/pos.json. Abra com um servidor local (ex: python -m http.server) ou hospede no GitHub Pages."
+        : `Não foi possível ler data/pos.json (${err.message}). Execute o script scraper/atualizar_pos.py e recarregue a página.`;
+      dom.tabCountPos.textContent = "0";
+      dom.posResultsSummary.textContent = "Erro ao carregar pós-graduação";
     }
   }
 
@@ -1365,6 +1831,14 @@
     state.radarStage = "TODOS";
     state.radarQuery = "";
     applyRadarFilters();
+  }
+
+  function resetPosFilters() {
+    state.posUf = "TODOS";
+    state.posLevel = "TODOS";
+    state.posBolsa = "TODOS";
+    state.posQuery = "";
+    applyPosFilters();
   }
 
   function handleSaveJob(jobId) {
@@ -1406,9 +1880,10 @@
   function bindEvents() {
     dom.themeToggle.addEventListener("click", toggleTheme);
 
-    // Alternância entre as duas abas principais
+    // Alternância entre as três abas principais
     dom.tabBtnAbertas.addEventListener("click", () => switchMainTab("abertas"));
     dom.tabBtnRadar.addEventListener("click", () => switchMainTab("radar"));
+    dom.tabBtnPos.addEventListener("click", () => switchMainTab("pos"));
 
     dom.btnToggleSaved.addEventListener("click", () => {
       if (state.activeTab !== "abertas") {
@@ -1587,6 +2062,72 @@
       renderRadarList();
     });
 
+    /* --- Eventos Mestrado & Doutorado --- */
+    let posSearchTimer = null;
+    dom.posSearchInput.addEventListener("input", (event) => {
+      const val = event.target.value;
+      dom.posClearSearchBtn.classList.toggle("hidden", !val.trim());
+      clearTimeout(posSearchTimer);
+      posSearchTimer = setTimeout(() => {
+        state.posQuery = val;
+        applyPosFilters();
+      }, 160);
+    });
+
+    dom.posClearSearchBtn.addEventListener("click", () => {
+      state.posQuery = "";
+      dom.posSearchInput.value = "";
+      dom.posSearchInput.focus();
+      applyPosFilters();
+    });
+
+    dom.posFilterUf.addEventListener("change", (event) => {
+      state.posUf = event.target.value;
+      applyPosFilters();
+    });
+
+    dom.posFilterBolsa.addEventListener("change", (event) => {
+      state.posBolsa = event.target.value;
+      applyPosFilters();
+    });
+
+    dom.posLevelChips.addEventListener("click", (event) => {
+      const btn = event.target.closest(".type-tab");
+      if (!btn) return;
+      state.posLevel = btn.getAttribute("data-level") || "TODOS";
+      applyPosFilters();
+    });
+
+    dom.posBtnReset.addEventListener("click", resetPosFilters);
+    dom.posBtnEmptyReset.addEventListener("click", resetPosFilters);
+    dom.posBtnRetry.addEventListener("click", loadPosData);
+
+    dom.posActivePills.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-remove-pos-filter]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-remove-pos-filter");
+      if (key === "uf") state.posUf = "TODOS";
+      else if (key === "level") state.posLevel = "TODOS";
+      else if (key === "bolsa") state.posBolsa = "TODOS";
+      else if (key === "query") state.posQuery = "";
+      applyPosFilters();
+    });
+
+    dom.posGrid.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-pos-action]");
+      if (!btn) return;
+      if (btn.getAttribute("data-pos-action") === "share") {
+        const id = btn.getAttribute("data-id");
+        const item = state.posAll.find((x) => x.id === id);
+        shareOrCopyItem(item);
+      }
+    });
+
+    dom.posBtnLoadMore.addEventListener("click", () => {
+      state.posVisibleCount += PAGE_SIZE;
+      renderPosList();
+    });
+
     /* --- Voltar ao topo --- */
     window.addEventListener(
       "scroll",
@@ -1612,5 +2153,6 @@
     switchMainTab(state.activeTab);
     loadJobsData();
     loadRadarData();
+    loadPosData();
   });
 })();

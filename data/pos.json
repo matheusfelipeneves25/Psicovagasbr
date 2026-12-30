@@ -1,0 +1,182 @@
+{
+  "atualizado_em": "2026-12-30T13:17:19-03:00",
+  "total_pos": 11,
+  "dias_retencao": 120,
+  "feeds_consultados": 10,
+  "feeds_com_sucesso": 10,
+  "estatisticas": {
+    "por_nivel": {
+      "Mestrado": 1,
+      "Mestrado e Doutorado": 10
+    },
+    "por_bolsa": {
+      "Com bolsa": 2,
+      "Não informado": 9
+    },
+    "por_uf": {
+      "BA": 1,
+      "CE": 1,
+      "MS": 3,
+      "PA": 1,
+      "PR": 1,
+      "RS": 3,
+      "SP": 1
+    }
+  },
+  "pos": [
+    {
+      "id": "c9d3b9e9045f",
+      "titulo": "UNEB autoriza criação de 17 cursos de pós-graduação; Salvador terá novas opções de mestrado e doutorado",
+      "instituicao": "UNEB",
+      "fonte": "Alô Alô Bahia",
+      "uf": "BA",
+      "cidade": "Salvador",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-12-22T05:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOLUk3ZXgzVXhCZXJlMlFUZHhGTEFKVURkRzZLX1RvOEdKTEM2SUl0SXd4V3liOW9EdXRUUnFzYmlTLWdRSkNVb3RVbjlsVEdLdUNTS3RLMUk4YzhRREdCaHlpRHhYWllZbmlQb0pRUE1KVnRMUWR1dzJuRW1MbXpBWFVRRGVVWmlhdWFzdDNXQzVvVWVETktaWE1SN3YyLTdwTE1ySmRfWEtvQUlHWjJKclBFUlFsMEsxeXplcUhGNmxNMG5tR3RXWVZ0UThNY2JaYTNGUUNNUk1rZ0dmdjZQcg?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "0917ad049f06",
+      "titulo": "UFPA abre 45 vagas de mestrado em Psicologia com inscrições até 10 de janeiro",
+      "instituicao": "UFPA",
+      "fonte": "Portal Canaã",
+      "uf": "PA",
+      "cidade": "Belém",
+      "nivel": "Mestrado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-12-18T06:54:00-03:00",
+      "data_encerramento": "2027-01-10",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcldybFB6bWdSX2tRbFYtV0x3ZWhRbnBfV0MtN1pGZXlJWEZBMDdvc09uZU5tT0l3Y2V0MWF3SDZIY2hwMXQ1VkI5X1Jic0FSeDJXZG1hemxGUy1KQkdzVlBFYUd5OGYtZWRHb2hncG45aF96aUhnNlBlMUxKS3VQaG0tOUFoaXRyeWlYN0pqdmRubzBLTk5jM3hMa29OYUVBa2ZsR0ZKbG5Ubjl1WWQ0RGxiNFNOUV9oZVFOUjd4MFpONDJNTWRTTA?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "7a849f2fd466",
+      "titulo": "UFGD abre inscrições para 23 programas de pós-graduação com cursos de mestrado e doutorado",
+      "instituicao": "UFGD",
+      "fonte": "Portal UFGD",
+      "uf": "MS",
+      "cidade": "Dourados",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-10-19T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNc0dOdjQ2UGw2NVc0cTF6M3JRbGZnNGpTRVlZSldfdENzSnpBZFF0Uk5Wc0dSQlcwWXdSakJfb3hXVFRNWGd3WGJmaktIekRBZVJ5M2NoUDRMY0drZU5YdDh0M0hNVGhLbVJfMzlqdG9wYTA0alpIRDlvejJiUXlaRlNaV2d2NUljN29mOVF2WEppZzZJbWdjQ0ZpbXI3MXlMNmZ1Ul8wUHlvYzRwMXF0LXUxdy1nOVdxZFYySzFoemMyLTlV?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "e899ec8c87e5",
+      "titulo": "PUC-Campinas abre inscrições para Programas de Pós-Graduação – Mestrado e Doutorado",
+      "instituicao": "PUC-Campinas",
+      "fonte": "Portal PUC-Campinas",
+      "uf": "SP",
+      "cidade": "Campinas",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-10-05T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdTg2X3VGczBMdzdZVGduUzlHcjQ4UEltakNEVWdZTERvTnZTMEpYR2Y5WlpjdzAzTUZaZzYzVE1idzhrU0QzdWVBSzBweFJBTzRLS1p0aFk0TDhYbU5iUmRWM2s5WkZPcEZlQzJvMVVhYTY4WXVvNkZTQ0hnZ3NCTHNid2FiRk9qRENRRk52NXZSTC1jdUV3RXFOMmJOaVc4ZmkySkhqYlFsajhfVnJSUWhtTkU?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "c4565cfa06fb",
+      "titulo": "Estão abertas as inscrições para 69 cursos de Mestrado e Doutorado",
+      "instituicao": "UEL",
+      "fonte": "O Perobal - UEL",
+      "uf": "PR",
+      "cidade": "Londrina",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-10-02T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPX3c4eXVWM3gwVTIxMXFuN0libXBpNVR2WnpOZklGLTlYbEhwTlV5LUdLOFN2S2FKbFN1dGJ0LVVyX21ESWttZ3RLUE4wb2ZmeVhZSGtKbXVJRTk4S2VZcE9MdnJzOXFWQ2JGZUg2REludUpjUGVxdG1YcWhscGg4MVZ4VzFVLUVUa3EtWC1PY01WYnFJWEZGbUtMZDJtXzRtZ1lUYQ?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "d8a739e2a5d6",
+      "titulo": "Último dia! UFMS abre mestrado e doutorado para indígenas com bolsas de até R$ 3,1 mil",
+      "instituicao": "UFMS",
+      "fonte": "Primeira Página",
+      "uf": "MS",
+      "cidade": "Campo Grande",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Com bolsa",
+      "data_publicacao": "2026-10-01T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNzVQTVpNakNKSi1vb1prd1RiQ3U3VnBJaUJTX0NxSU55M2p2UldlLXpteFNiY3hEeVdiYkw2NXlVR1F2M3VKYWtVc2RGYXhZQy1WbUZwR1B5bHJWYTRJdlN3NzlvVGJlWWI5YWxTbzMwRW90T3hxSmoxeXE4S1F0T0VQa2FOQ29pMmVIMG56WXhCX04tRnN0dC1sR3owcms?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "5945565b2f43",
+      "titulo": "Cursos gratuitos de especialização, mestrado e doutorado da UFSM abrem vagas para 2027",
+      "instituicao": "UFSM",
+      "fonte": "Hora Brasil",
+      "uf": "RS",
+      "cidade": "Santa Maria",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-09-30T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNV09ocE5iZy16amp2THN1UnlUWGF4a2VnajFjRXhMTmpmSWpSQUtVbWx5VEFuem5ERGI1ZDhmQUtkdTdJN2V4OHJuVERpYVo2TzJ4U2RrZk5PbFRmVzFJaWpiejdpWDg5NmdXS1BNa05CWWFhektTa3lUbHlLd1Fzby1qR3dYMndkcHkyNmQ4VUktWXkzNkQ3Wld1M0Vya2JTQmFFUWhSNGJoSzRMUWE3aFdlSVpoUEc1NmkxQzdoY0Z1QWhtS3c?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "50b9efbc9cd9",
+      "titulo": "UFSM abre inscrições para cursos gratuitos de especialização, mestrado e doutorado 2027",
+      "instituicao": "UFSM",
+      "fonte": "InfoEducação",
+      "uf": "RS",
+      "cidade": "Santa Maria",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-09-25T10:11:54-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNaHNRUGYtRU5LYWpiYnF6NGtKRmJMN3RWRS1PNWxXWFlELXZ1R0lYSl9HeGxlYm03dEgyOXUyQ19MUVhTWnVSdS1ETVhjNV9sZGxJcjhuRzFUcDdocUNsRnlnUng0MHViQTJoeVZEOE9jM09YMDZIN1g2cGJETmtpRm5qbmRvR1VNRk9rajItWlFVUEVPZVpUenJzcHVUMjFiOE56STBGdmc3QllBdVBubWNJYzVFUQ?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "52c2413fe898",
+      "titulo": "PPGP Divulga Processo Seletivo Específico do Programa, cursos de Mestrado e Doutorado",
+      "instituicao": "UFSM",
+      "fonte": "UFSM",
+      "uf": "RS",
+      "cidade": "Santa Maria",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-09-24T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQX2NLZlRVNGx0VFlwRXpTc09zRzBrNXp6S21BQk52NjJCUHV3c2hKbHpWUk1UNGJaMzZ0YjNDeEtEMFJOUXB6WFBBRjljU0hlWXdaSVlxa2V5TU9TVUxVd25SNE5ZeXRqaHdtbVphMzhPazRuZkU5ZEtjSTg3Z1hPamQ5LWMycEhhMDlERy1LRU1seHppYWtheDJQelNBLUUtY2NfQ0Vwa2xZNnFhandyUHNyeXhqQUFIaGY0QXRoZEVQU0dPVmlrZnhUVUwtdnVpc0htLVk1UVVrM0V4bnlBVzhxV1FWMll10gHuAUFVX3lxTFBuMkprNWRXN0ZYOTJaSkhUTGg0NGtJVmVyNEYwOEp0RnNMbTBESUpiTkhuMnNiSU5pb1FOblNER0wyeUN6LTU1NlZCLU8zbHVOZ3lKcGloRnZlR3dTN21ZdDF3bWVMMWluejJkZ29SWHY0UXRWYlNMdnlrLWRfRGIzTTN3QXlGZXJiWXhjbzRBUW9MQkx1RGRiNTB2NGM2azVoMnFVSVBTZl84QkxEN3BZSk9TdVFZUDBkUnBKejM3QTg5bGNiZmZmSnVfNUl2OENjUnVlSG1pNEFwdGE2RExUMEk0MGQyYWlLU2kxY0E?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "3fc35885149d",
+      "titulo": "Estudantes indígenas podem receber bolsas para cursar mestrado e doutorado na UFMS",
+      "instituicao": "UFMS",
+      "fonte": "UFMS",
+      "uf": "MS",
+      "cidade": "Campo Grande",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Com bolsa",
+      "data_publicacao": "2026-09-24T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc3RvSjlqQmtPTE90N0txUHVCTU9lZ1ZKVkpZY1g3SDQ4YlRVWktPR0ZJNF9xNFVGZ1FSTGpPdk9TVktWWVpNVzUycEstaG4wOXdxdkdDTXBZdnl4bXFtbWFOQk4xcnV6S1cybkIzNUhkSFl2WUFXWnVXcmp3RkJZSDlPc0dXRWl2OV9uRnNWN20tUFM4RWFFMTFsTnFNREJjQkR5MzVR?oc=5",
+      "resumo": ""
+    },
+    {
+      "id": "49f60a0849fa",
+      "titulo": "Mestrado e Doutorado em Psicologia da Unifor com inscrições abertas",
+      "instituicao": "UNIFOR",
+      "fonte": "Unifor",
+      "uf": "CE",
+      "cidade": "Fortaleza",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-09-22T04:00:00-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVExxTE5tWFctOFpwSnc2REp5b1o3MnZNbmI2eVhxeW5ycGhQUU44ejA2TjZzQjh2T1phVXNFWXVWeVJmRnB0T2tMV2JNSWF6U1RtVkt3bzdvSzJIdzlUelczUUQzM0Z6WDJ3M3pzemw1TmJmLU4tb19NUmFIN3ZicGZhb3FURlhsYWZ3YzVoOElQLXpBcDloNE5WMFlReDdqc29HU0RTeGo?oc=5",
+      "resumo": ""
+    }
+  ]
+}
