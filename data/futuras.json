@@ -1,15 +1,15 @@
 {
-  "atualizado_em": "2026-12-30T07:38:32-03:00",
-  "total_futuras": 51,
+  "atualizado_em": "2026-12-31T07:41:38-03:00",
+  "total_futuras": 54,
   "dias_retencao": 120,
   "feeds_consultados": 10,
-  "feeds_com_sucesso": 9,
+  "feeds_com_sucesso": 10,
   "estatisticas": {
     "por_estagio": {
-      "Banca definida": 8,
+      "Banca definida": 9,
       "Comissão formada": 17,
       "Autorizado": 3,
-      "Previsto": 19,
+      "Previsto": 21,
       "Rumor / Em estudo": 4
     },
     "por_uf": {
@@ -23,18 +23,45 @@
       "MA": 4,
       "MG": 7,
       "MS": 2,
-      "Nacional": 4,
+      "Nacional": 5,
       "PA": 1,
       "PB": 1,
       "PE": 2,
-      "PR": 1,
+      "PR": 2,
       "RJ": 3,
+      "RR": 1,
       "RS": 3,
       "SC": 2,
       "SP": 5
     }
   },
   "futuras": [
+    {
+      "id": "5b506fe2c5c8",
+      "titulo": "Concurso EBSERH 2027: HU Brasil confirma FGV como banca",
+      "orgao": "EBSERH",
+      "fonte": "Estratégia Concursos",
+      "uf": "Nacional",
+      "cidade": "",
+      "estagio": "Previsto",
+      "janela_estimada": "6 a 12 meses",
+      "data_publicacao": "2026-12-30T17:25:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aTnR0dXNGUllWc2JYTzdla2NJZHNINGRET2hGWGk0NjdFN3c2T01kaElSM0tJQW85Mi1vVmJQWXkwSU9GLVhqUEI0bHhYYWpoZTBta0U0cmJyYU9lTHh6UW9tSGJOc1nSAWxBVV95cUxNY1c5Y2UzWV9Zck1lZjdGTEFrT0NadGxEOF96RE5rMmJua3lrNFFremF1eWI0Wm9SNWZKaUV4enczaUd2VnF0R1FaUnhwUExBYUpBcGdkdGRQTU1ScmFCOU5rNzcyRS1HbkZaaXA?oc=5",
+      "resumo": "Previsão de novo certame envolvendo EBSERH, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
+    },
+    {
+      "id": "ab9bc68b53e9",
+      "titulo": "Concurso INSS 2027: novo edital previsto, afirma ministra!",
+      "orgao": "INSS",
+      "fonte": "Estratégia Concursos",
+      "uf": "Nacional",
+      "cidade": "",
+      "estagio": "Previsto",
+      "janela_estimada": "6 a 12 meses",
+      "data_publicacao": "2026-12-30T03:55:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwRndNSWVObzZyaU96OWM2SmplZVR3bjhlbXNVVGVKeGdqNUxRNmM2NHBFMzBnZVh3Y0Uxc0tJU0ZzSGdrYmRYNk5nSXBDZHVRblNDTXRYRzB4S0NDdFhScFIxdWXSAWpBVV95cUxNemdJODZqbFozX01wWVB0MEJoT01Pdi1IWWVwWXlDZUhJRkk1RGhyWUVxbDhhODVYY3JqcDg0WS0xaVVwQlZQSnVXbEJoamJBVlFaYms1emJ3N3pKZXVYV2NJZGR5TnRYZ2VB?oc=5",
+      "resumo": "Previsão de novo certame envolvendo INSS, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
+    },
     {
       "id": "77b53bcb97f1",
       "titulo": "Concurso MP SP Servidores: banca prevista em outubro de 2027",
@@ -73,6 +100,19 @@
       "data_publicacao": "2026-12-28T16:07:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FemxneHRRSXFoaFlzODBDZjREQ3hRQ1k3UlhiczJmZ29fQmF0Wm9WalVzYkF5WWg4X0xaQmVVTkhpVktGMlRUS3h6UzVjSTBQbnpjODJDV1BESkRnaXUzNHd2QjRrUdIBa0FVX3lxTE95Sy1INF9HRlk2NER4aFhtT1Zycng0SWpVXzJYbGlzNVByTWF5amdScXNacXlOdTBDQ0lzLWVMZzQ1RzFwOVZZbDZHVjd2OGJHTHBvY3hpZVlTNHUtdWFaN2lfLWliRFVPb0dB?oc=5",
       "resumo": "Estudo ou pedido preliminar noticiado por Estratégia Concursos envolvendo TJ BA. Fase inicial sem confirmação de edital ou calendário."
+    },
+    {
+      "id": "6530837977bd",
+      "titulo": "Concurso TJ RR terá novo edital para Oficial; inicial de R$ 11,6 mil!",
+      "orgao": "TJ RR",
+      "fonte": "Blog Gran Cursos Online",
+      "uf": "RR",
+      "cidade": "",
+      "estagio": "Previsto",
+      "janela_estimada": "Sem data definida",
+      "data_publicacao": "2026-12-23T13:10:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5obE8za2IxSlB4Y3lPTEUxQ283QVVXZzVJejlJX3FLaG5ERkpwZlotdmJCMFBwQ0taWVVWMFJ5bU4xNVB2MGw2UjBSaHBrcDFjT1hxOUMxcjNob2p0WEI4M3NB?oc=5",
+      "resumo": "Previsão de novo certame envolvendo TJ RR, divulgada por Blog Gran Cursos Online. Não há edital publicado nem garantia de data."
     },
     {
       "id": "cd60084b16bc",
@@ -166,19 +206,6 @@
       "resumo": "Previsão de novo certame envolvendo Seduc AM, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
     },
     {
-      "id": "ab9bc68b53e9",
-      "titulo": "Concurso INSS 2027: novo edital previsto, afirma ministra!",
-      "orgao": "INSS",
-      "fonte": "Estratégia Concursos",
-      "uf": "Nacional",
-      "cidade": "",
-      "estagio": "Previsto",
-      "janela_estimada": "6 a 12 meses",
-      "data_publicacao": "2026-12-16T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwRndNSWVObzZyaU96OWM2SmplZVR3bjhlbXNVVGVKeGdqNUxRNmM2NHBFMzBnZVh3Y0Uxc0tJU0ZzSGdrYmRYNk5nSXBDZHVRblNDTXRYRzB4S0NDdFhScFIxdWXSAWpBVV95cUxNemdJODZqbFozX01wWVB0MEJoT01Pdi1IWWVwWXlDZUhJRkk1RGhyWUVxbDhhODVYY3JqcDg0WS0xaVVwQlZQSnVXbEJoamJBVlFaYms1emJ3N3pKZXVYV2NJZGR5TnRYZ2VB?oc=5",
-      "resumo": "Previsão de novo certame envolvendo INSS, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
-    },
-    {
       "id": "89efd2c7c133",
       "titulo": "Concurso Bombeiro PR: comissão formada. Confira!",
       "orgao": "Bombeiro PR",
@@ -188,7 +215,7 @@
       "estagio": "Comissão formada",
       "janela_estimada": "Próximos 6 meses",
       "data_publicacao": "2026-12-16T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tbnUzWmpva0taTWNNMWxoRnI4Zy1ycHQwaFNncC1tZzV1bEcyV3BwNWFlZldfbGhkSWJmWnhYS1dlVGFJSlpOckR1Y05ZcFlaWlJ0TGUyR2ItdUM4b2Fpczc2ZEEzS0hIcFlBWkln0gFzQVVfeXFMTU1Ra3U3TDA0NTJlRlJKNmRuQ3ppd1VsbFlnYjVsc2J4NkpyQllCQUhnYkg3TFpITThNendCdHFsTzRSem03OHJicGVyQUEyXzNMUTNtbWtQNDhOQUxYT2hTX0JRRlRZNEpwZFpNejZVZnhVNA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9tbnUzWmpva0taTWNNMWxoRnI4Zy1ycHQwaFNncC1tZzV1bEcyV3BwNWFlZldfbGhkSWJmWnhYS1dlVGFJSlpOckR1Y05ZcFlaWlJ0TGUyR2ItdUM4b2Fpczc2ZEEzS0hIcFlBWkln0gHKAUFVX3lxTFBwdFdwc2wtVkxaRm9PNDJFSTB1Tm8xRVRhazZUWDBacnFUZHVKREJhMkNjUTZOQ1pGbUFHdHM4aGVyYU9PRlZuS3liSkJIRm5UYlkxcWp2dl9CYUNQUnk1SXVlSWJwT0s3QmY0Wmh1c012bnVlTDVoZDJWWTJGdjhmRkdOQjBuUm4tblVXcWJ3UlRjQkVwaUk5LXBYYXhaclFPcERiSkhrSGg4OUczUVY4SjktWFhEd2h6dDVGNEk2Nmh4NHJyRFVrX1E?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para Bombeiro PR. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
     {
@@ -229,6 +256,19 @@
       "data_publicacao": "2026-12-08T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9XUFE4MVYwclUzNHYydmpuQkpoU01jdUhjSElURGR2c2JMWmd1Y2xGWUZLNUt2dVppSXdvV0RGa0hscDlaSVN6U1ByUjlMeU1uc0NkNHJNWXVvbDhyVndiZWdSeXNBd9IBa0FVX3lxTE1nazVoakNpNUxubmNmNzdnZ0RvcVBtNGxUTDA3SWhBUFFOb1MyaDJORjZjWC11WmlOWFo3ekduZGlpaThyNTJTUVVaS1YzcjJFWnVteUVhTkhWOG5QckIxVTQ0S3Qtd1U5RzlV?oc=5",
       "resumo": "Matéria repercutida por Estratégia Concursos aponta definição ou contratação de banca ligada a MP PE. Ainda não há garantia de data de publicação — leia a fonte para conferir o andamento."
+    },
+    {
+      "id": "a7795b760841",
+      "titulo": "Concurso Prefeitura de Umuarama (PR): Unicampo é a banca para 16 cargos; edital ainda sem data",
+      "orgao": "Prefeitura de Umuarama",
+      "fonte": "Meu Preparatório",
+      "uf": "PR",
+      "cidade": "Umuarama",
+      "estagio": "Banca definida",
+      "janela_estimada": "Próximos 6 meses",
+      "data_publicacao": "2026-12-06T05:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUVNhMnBrZk5seC1pckNFNUNYYTJvbm94XzR5SW5ST3JYTk5WUXVELU0zMUktYzJXRUl3ODk5Ul9tbEh2M195d0c4dXRUbFY4LV9ZXzBWS1AtZ0JRWThzTXhSWUlGbnlBdjRDRkRhMHpLeFdlZ0pDR2NlM3pIcjAyZTdXQkZLdkppa3c2N3NFbHpJZjh6VUdhTXlQbkdIM19rbXBvMDNrLW9PMTVpT0w2ckhEMzViN1lZcDNkLW9pbw?oc=5",
+      "resumo": "Matéria repercutida por Meu Preparatório aponta definição ou contratação de banca ligada a Prefeitura de Umuarama. Ainda não há garantia de data de publicação — leia a fonte para conferir o andamento."
     },
     {
       "id": "3f9e8a4aeb4a",
@@ -422,7 +462,7 @@
       "estagio": "Comissão formada",
       "janela_estimada": "Próximos 6 meses",
       "data_publicacao": "2026-11-06T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UUzBYTkFqMmtwUXQ4d3lYLXI1S0hINmJhT2lwODFLbUtsejBlX2NHZGN4OWI5UzNCSldjT2I3Rk01d1c1X1lIM200Rm9zU0ZwMGI4cGxneEh5YU9qVWpqU2VBcVhfeknSAWxBVV95cUxNUWxycmF4NHcxQVhiVVBxakdEblNGbTJHUjBJM2JlYW9DMkRTeWl2elM2Qi05UXhHSHRoMXdHVG5VekVabF9scVgzTjVVRFlUc3BtMnFqRERhNThac0hIS3NWSDM0R2o0WU9DUlM?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UUzBYTkFqMmtwUXQ4d3lYLXI1S0hINmJhT2lwODFLbUtsejBlX2NHZGN4OWI5UzNCSldjT2I3Rk01d1c1X1lIM200Rm9zU0ZwMGI4cGxneEh5YU9qVWpqU2VBcVhfekk?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para TRT BA. O edital ainda não foi lançado; acompanhe pela fonte original."
     },
     {
