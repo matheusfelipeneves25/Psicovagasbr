@@ -1,29 +1,44 @@
 {
-  "atualizado_em": "2026-12-31T07:41:46-03:00",
-  "total_pos": 11,
+  "atualizado_em": "2027-01-01T07:40:50-03:00",
+  "total_pos": 12,
   "dias_retencao": 120,
   "feeds_consultados": 10,
   "feeds_com_sucesso": 10,
   "estatisticas": {
     "por_nivel": {
       "Mestrado": 1,
-      "Mestrado e Doutorado": 10
+      "Mestrado e Doutorado": 11
     },
     "por_bolsa": {
       "Com bolsa": 2,
-      "Não informado": 9
+      "Não informado": 10
     },
     "por_uf": {
       "BA": 1,
       "CE": 1,
       "MS": 3,
       "PA": 1,
+      "PB": 1,
       "PR": 1,
       "RS": 3,
       "SP": 1
     }
   },
   "pos": [
+    {
+      "id": "2512b47e8659",
+      "titulo": "UFPB oferece 40 vagas para mestrado e doutorado em Psicologia Social",
+      "instituicao": "UFPB",
+      "fonte": "Universidade Federal da Paraíba (UFPB)",
+      "uf": "PB",
+      "cidade": "João Pessoa",
+      "nivel": "Mestrado e Doutorado",
+      "bolsa": "Não informado",
+      "data_publicacao": "2026-12-23T11:12:39-03:00",
+      "data_encerramento": null,
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU3JlMlRiOHJNUElXZG12NUpNcUJDQWFPRkd5VHBZdVhLOHlWQnRKVm5xVDFJeENKakFsemNhRDJ2Y2RpUDdEUnFKMHRzWlBhb0JMTmYyMm9rT0gzb0JCMWdfam5YYjh1SFc2aHNFX1puZEN1NlU3N2N5SUFRWXpCemgxWGxCbngyQl9DNmJOM1pBOWVXOHhVR19pb3VRYnpiWHdrYm9B?oc=5",
+      "resumo": ""
+    },
     {
       "id": "c9d3b9e9045f",
       "titulo": "UNEB autoriza criação de 17 cursos de pós-graduação; Salvador terá novas opções de mestrado e doutorado",
