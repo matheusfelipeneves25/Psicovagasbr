@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2027-01-01T07:40:42-03:00",
-  "total_futuras": 54,
+  "atualizado_em": "2027-01-02T07:25:26-03:00",
+  "total_futuras": 55,
   "dias_retencao": 120,
   "feeds_consultados": 10,
   "feeds_com_sucesso": 10,
@@ -9,7 +9,7 @@
       "Banca definida": 9,
       "Comissão formada": 17,
       "Autorizado": 3,
-      "Previsto": 21,
+      "Previsto": 22,
       "Rumor / Em estudo": 4
     },
     "por_uf": {
@@ -28,7 +28,7 @@
       "PB": 1,
       "PE": 2,
       "PR": 2,
-      "RJ": 3,
+      "RJ": 4,
       "RR": 1,
       "RS": 3,
       "SC": 2,
@@ -48,6 +48,19 @@
       "data_publicacao": "2026-12-30T17:25:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5aTnR0dXNGUllWc2JYTzdla2NJZHNINGRET2hGWGk0NjdFN3c2T01kaElSM0tJQW85Mi1vVmJQWXkwSU9GLVhqUEI0bHhYYWpoZTBta0U0cmJyYU9lTHh6UW9tSGJOc1nSAWxBVV95cUxNY1c5Y2UzWV9Zck1lZjdGTEFrT0NadGxEOF96RE5rMmJua3lrNFFremF1eWI0Wm9SNWZKaUV4enczaUd2VnF0R1FaUnhwUExBYUpBcGdkdGRQTU1ScmFCOU5rNzcyRS1HbkZaaXA?oc=5",
       "resumo": "Previsão de novo certame envolvendo EBSERH, divulgada por Estratégia Concursos. Não há edital publicado nem garantia de data."
+    },
+    {
+      "id": "7b8575234a53",
+      "titulo": "Concurso INSS: presidente confirma pedido de 10 mil vagas",
+      "orgao": "INSS",
+      "fonte": "Blog Gran Cursos Online",
+      "uf": "Nacional",
+      "cidade": "",
+      "estagio": "Rumor / Em estudo",
+      "janela_estimada": "Sem data definida",
+      "data_publicacao": "2026-12-30T10:38:10-03:00",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xZE9OQU1oNXdOZ2VNaHU4bXZpQzNMbDE3bC05bU5rWGNHbVF5dnBBc3pQeVlQUnNaZ2NOWDhjX3NDbmN3TjBTMXVnTmRUejFHQXBjejlhSC05OVk4NnE0cw?oc=5",
+      "resumo": "Estudo ou pedido preliminar noticiado por Blog Gran Cursos Online envolvendo INSS. Fase inicial sem confirmação de edital ou calendário."
     },
     {
       "id": "ab9bc68b53e9",
@@ -110,7 +123,7 @@
       "cidade": "",
       "estagio": "Previsto",
       "janela_estimada": "Sem data definida",
-      "data_publicacao": "2026-12-23T13:10:00-03:00",
+      "data_publicacao": "2026-12-23T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5obE8za2IxSlB4Y3lPTEUxQ283QVVXZzVJejlJX3FLaG5ERkpwZlotdmJCMFBwQ0taWVVWMFJ5bU4xNVB2MGw2UjBSaHBrcDFjT1hxOUMxcjNob2p0WEI4M3NB?oc=5",
       "resumo": "Previsão de novo certame envolvendo TJ RR, divulgada por Blog Gran Cursos Online. Não há edital publicado nem garantia de data."
     },
@@ -178,19 +191,6 @@
       "data_publicacao": "2026-12-17T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY0ZFbVYyYWRySFpvOEh0UW81TVVWRUY5Yy00U3c4bXFmRWliSU1iczNPYTFvZUJQTFVNMzdWRV91RHhHY3h2T3BueGxTclZPYjRTWFg5VV80di1USFhRaUhuNnUtMXdJNVRPN2c0Yzc1cnVianZNVjZwZFAzb1NfUlRrX0JEb2ZIUG53cUlR?oc=5",
       "resumo": "Previsão de novo certame envolvendo Qconcursos Folha Dirigida, divulgada por Qconcursos Folha Dirigida. Não há edital publicado nem garantia de data."
-    },
-    {
-      "id": "7b8575234a53",
-      "titulo": "Concurso INSS: presidente confirma pedido de 10 mil vagas",
-      "orgao": "INSS",
-      "fonte": "Blog Gran Cursos Online",
-      "uf": "Nacional",
-      "cidade": "",
-      "estagio": "Rumor / Em estudo",
-      "janela_estimada": "Sem data definida",
-      "data_publicacao": "2026-12-17T05:00:00-03:00",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xZE9OQU1oNXdOZ2VNaHU4bXZpQzNMbDE3bC05bU5rWGNHbVF5dnBBc3pQeVlQUnNaZ2NOWDhjX3NDbmN3TjBTMXVnTmRUejFHQXBjejlhSC05OVk4NnE0cw?oc=5",
-      "resumo": "Estudo ou pedido preliminar noticiado por Blog Gran Cursos Online envolvendo INSS. Fase inicial sem confirmação de edital ou calendário."
     },
     {
       "id": "a31ae63418df",
@@ -464,6 +464,19 @@
       "data_publicacao": "2026-11-06T05:00:00-03:00",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9UUzBYTkFqMmtwUXQ4d3lYLXI1S0hINmJhT2lwODFLbUtsejBlX2NHZGN4OWI5UzNCSldjT2I3Rk01d1c1X1lIM200Rm9zU0ZwMGI4cGxneEh5YU9qVWpqU2VBcVhfeknSAWxBVV95cUxNUWxycmF4NHcxQVhiVVBxakdEblNGbTJHUjBJM2JlYW9DMkRTeWl2elM2Qi05UXhHSHRoMXdHVG5VekVabF9scVgzTjVVRFlUc3BtMnFqRERhNThac0hIS3NWSDM0R2o0WU9DUlM?oc=5",
       "resumo": "Movimentação interna (comissão formada) reportada por Estratégia Concursos para TRT BA. O edital ainda não foi lançado; acompanhe pela fonte original."
+    },
+    {
+      "id": "70e4bc791f44",
+      "titulo": "Concurso CBM-RJ 2027: Prepare-se com Cursos do Qconcursos",
+      "orgao": "CBM-RJ",
+      "fonte": "Qconcursos",
+      "uf": "RJ",
+      "cidade": "",
+      "estagio": "Previsto",
+      "janela_estimada": "6 a 12 meses",
+      "data_publicacao": "2026-11-04T05:00:00-03:00",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeEJfYjFDLXRvLUZGOE9MT0JSZ3pVQ3pvWkRYM2xiN0RicjBLc1YwRGEzdUdlVEpvR3pETFNpTWJtYjBlOTFwcXRzWEZDb0JlSVNFV09aTFJUbkp0TUZFSGRUNTF1QWFQWTNWNXV3Y3dQUjZXamZiLTY0YWlSMHZ3b1hENDhDcTQ5d1RtWFA0YlR6ZHNsVkE?oc=5",
+      "resumo": "Previsão de novo certame envolvendo CBM-RJ, divulgada por Qconcursos. Não há edital publicado nem garantia de data."
     },
     {
       "id": "c38695ee5c22",
